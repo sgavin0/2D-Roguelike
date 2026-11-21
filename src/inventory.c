@@ -1,0 +1,125 @@
+#include <ncurses.h>
+#include "const.h"
+#include "util.h"
+#include "input.h"
+#include "gui.h"
+#include "game_tick.h"
+
+static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
+	display_game(game_window, bottom_window, side_window, world, player);
+
+	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK);
+	werase(bottom_window);
+	box(bottom_window, 0, 0);
+	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK);
+	wattron(bottom_window, A_BOLD);
+	mvwprintw(bottom_window, 1, 1, "Select direction (left, up, right, down)");
+	wrefresh(bottom_window);
+	while(true) {
+		InputType input = get_input();
+		struct pos_t arrow_pos = {player->y, player->x};
+		EntityType arrow_type = ENTITY_NONE;
+		switch(input) {
+			case INPUT_LEFT:
+				arrow_pos = add_pos(arrow_pos, VECTOR_LEFT);
+				arrow_type = ARROW_LEFT;
+				break;
+			case INPUT_UP:
+				arrow_pos = add_pos(arrow_pos, VECTOR_UP);
+				arrow_type = ARROW_UP;
+				break;
+			case INPUT_RIGHT:
+				arrow_pos = add_pos(arrow_pos, VECTOR_RIGHT);
+				arrow_type = ARROW_RIGHT;
+				break;
+			case INPUT_DOWN:
+				arrow_pos = add_pos(arrow_pos, VECTOR_DOWN);
+				arrow_type = ARROW_DOWN;
+				break;
+			case INPUT_ESCAPE:
+				return;
+			default:
+				continue;
+		}
+		if(pos_in_room(arrow_pos.y, arrow_pos.x)) {
+			player->moves++;
+			environment_tick(player);
+			player->current_room->entities[arrow_pos.y][arrow_pos.x] = arrow_type;
+			player->items[ARROW]--;
+			break;
+		}
+	}
+}
+
+static void use_player_item(ItemType selected_item, WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
+	switch(selected_item) {
+		case ARROW:
+			use_player_arrow(game_window, bottom_window, side_window, world, player);
+			break;
+		case WINGS:
+			player->effect_durations[FLY] += BASE_EFFECT_DURATIONS[FLY];
+			player->items[WINGS]--;
+			break;
+		case FOOD:
+			player->items[FOOD]--;
+			player->health++;
+			break;
+		default:
+			break;
+	}
+}
+
+void open_player_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, 
+			   struct world_t *world, struct player_t *player) {
+	ItemType selected_item = 0;
+	while(true) {
+		werase(game_window);
+		werase(bottom_window);
+		werase(side_window);
+		wset_color(game_window, COLOR_WHITE, COLOR_BLACK);
+		wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK);
+		wset_color(side_window, COLOR_WHITE, COLOR_BLACK);
+		box(game_window, 0 , 0);
+		box(bottom_window, 0 , 0);
+		box(side_window, 0 , 0);
+
+		wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK);
+		wattron(bottom_window, A_BOLD);
+		mvwprintw(bottom_window, 1, 1, "Choose item");
+		for(int i = 0; i < ITEM_TYPE_COUNT; i++) {
+			if(i == selected_item) {
+				wset_color(game_window, COLOR_BLUE, COLOR_BLACK);
+				mvwprintw(game_window, i + 1, 2, ">");
+				wset_color(game_window, COLOR_WHITE, COLOR_BLACK);
+			}
+			mvwprintw(game_window, i + 1, 4, "%s: %d    ", ITEM_NAMES[i], player->items[i]);
+		}
+		wrefresh(game_window);
+		wrefresh(bottom_window);
+		wrefresh(side_window);
+		InputType input = get_input();
+		switch(input) {
+			case INPUT_UP:
+				if(selected_item != 0) {
+					selected_item--;
+				}
+				break;
+			case INPUT_DOWN:
+				if(selected_item + 1 < ITEM_TYPE_COUNT) {
+					selected_item++;
+				}
+				break;
+			case INPUT_SELECT:
+				if(player->items[selected_item] != 0) {
+					use_player_item(selected_item, game_window, bottom_window, side_window, world, player);
+					return;
+				}
+				break;
+			case INPUT_ESCAPE: case INPUT_INVENTORY:
+				return;
+				break;
+			default:
+				continue;
+		}
+	}
+}

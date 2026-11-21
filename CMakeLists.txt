@@ -7,6 +7,9 @@ add_executable(roguelike
 	src/util.c 
 	src/input.c
 	src/world_construction.c
+	src/game_tick.c
+	src/gui.c
+	src/inventory.c
 )
 
 target_link_libraries(roguelike ncurses m)
