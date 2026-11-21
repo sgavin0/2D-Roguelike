@@ -225,6 +225,30 @@ src/util.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/src/util.c.s
 .PHONY : src/util.c.s
 
+src/world_construction.o: src/world_construction.c.o
+.PHONY : src/world_construction.o
+
+# target to build an object file
+src/world_construction.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/src/world_construction.c.o
+.PHONY : src/world_construction.c.o
+
+src/world_construction.i: src/world_construction.c.i
+.PHONY : src/world_construction.i
+
+# target to preprocess a source file
+src/world_construction.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/src/world_construction.c.i
+.PHONY : src/world_construction.c.i
+
+src/world_construction.s: src/world_construction.c.s
+.PHONY : src/world_construction.s
+
+# target to generate assembly for a file
+src/world_construction.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/src/world_construction.c.s
+.PHONY : src/world_construction.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -246,6 +270,9 @@ help:
 	@echo "... src/util.o"
 	@echo "... src/util.i"
 	@echo "... src/util.s"
+	@echo "... src/world_construction.o"
+	@echo "... src/world_construction.i"
+	@echo "... src/world_construction.s"
 .PHONY : help
 
 

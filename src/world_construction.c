@@ -1,0 +1,227 @@
+#include "const.h"
+#include <stdlib.h>
+#include <string.h>
+#include "util.h"
+
+static void copy_row(char layer_1[ROOM_HEIGHT][ROOM_WIDTH], int row_1, char layer_2[ROOM_HEIGHT][ROOM_WIDTH], int row_2) {
+	for(int i = 0; i < ROOM_WIDTH; i++) {
+		layer_2[row_2][i] = layer_1[row_1][i];
+	}
+}
+
+static void copy_column(char layer_1[ROOM_HEIGHT][ROOM_WIDTH], int col_1, char layer_2[ROOM_HEIGHT][ROOM_WIDTH], int col_2) {
+	for(int i = 0; i < ROOM_HEIGHT; i++) {
+		layer_2[i][col_2] = layer_1[i][col_1];
+	}
+}
+
+static void place_random_paths(char floor[ROOM_HEIGHT][ROOM_WIDTH], int low, int high) {
+	if(high < low) {
+		low = high;
+	}
+	for(int i = 0; i < random_int_range(low, high); i++) {
+		// does not place on the edges because they are reserved for endpoints
+		floor[random_int_range(ROOM_Y_MIN + 1, ROOM_Y_MAX - 1)][random_int_range(ROOM_X_MIN + 1, ROOM_X_MAX - 1)] = PATH;
+	}
+}
+
+static void place_row(char floor[ROOM_HEIGHT][ROOM_WIDTH], int y, int x, int width) {
+	for(int i = 0; i < width; i++) {
+		floor[y][x + i] = PATH;
+	}
+}
+
+static void place_column(char floor[ROOM_HEIGHT][ROOM_WIDTH], int y, int x, int height) {
+	for(int i = 0; i < height; i++) {
+		floor[y + i][x] = PATH;
+	}
+}
+
+static void place_square(char floor[ROOM_HEIGHT][ROOM_WIDTH], int y, int x, int height, int width) {
+	place_row(floor, y, x, width);
+	place_row(floor, y + height - 1, x, width);
+	place_column(floor, y, x, height);
+	place_column(floor, y, x + width - 1, height);
+}
+
+static void place_room_endpoints(struct room_t *room, struct world_t *world) {
+	struct pos_t border_vectors[4] = {VECTOR_LEFT, VECTOR_UP, VECTOR_RIGHT, VECTOR_DOWN};
+	struct pos_t border_vector;
+
+	for(int i = 0; i < 4; i++) {
+		border_vector = border_vectors[i];
+
+		if(!pos_in_world(room->y + border_vector.y, room->x + border_vector.x)) {
+			continue;
+		}
+		if(world->rooms[room->y + border_vector.y][room->x + border_vector.x]->has_paths) {
+			// copy the endpoints from that adjacent room, so that endpoints connect between rooms
+			if(border_vector.y == 0) {
+				if(border_vector.x == -1) {
+					copy_column(world->rooms[room->y + border_vector.y][room->x + border_vector.x]->floor, ROOM_X_MAX, 
+									room->floor, ROOM_X_MIN);
+				} else if(border_vector.x == 1) {
+					copy_column(world->rooms[room->y + border_vector.y][room->x + border_vector.x]->floor, ROOM_X_MIN, 
+									room->floor, ROOM_X_MAX);
+				}
+			} else if(border_vector.x == 0) {
+				if(border_vector.y == -1) {
+					copy_row(world->rooms[room->y + border_vector.y][room->x + border_vector.x]->floor, ROOM_Y_MAX, 
+									room->floor, ROOM_Y_MIN);
+				} else if(border_vector.y == 1) {
+					copy_row(world->rooms[room->y + border_vector.y][room->x + border_vector.x]->floor, ROOM_Y_MIN, 
+									room->floor, ROOM_Y_MAX);
+				}
+			}
+			continue;
+		} else if(chance(0.05)) {
+			continue; // For each side of the room, 5% chance to not place endpoints on it
+		}
+
+		int num_possible_endpoints = 0;
+		if(border_vector.y == 0) {
+			num_possible_endpoints = ROOM_HEIGHT - 2;
+		} else if(border_vector.x == 0) {
+			num_possible_endpoints = ROOM_WIDTH - 2;
+		}
+
+		int num_endpoints = 0;
+		if(border_vector.y == 0) {
+			num_endpoints = random_int_range(ROOM_HEIGHT / 20, ROOM_HEIGHT / 10) + 1;
+		} else if(border_vector.x == 0) {
+			num_endpoints = random_int_range(ROOM_WIDTH / 20, ROOM_WIDTH / 10);
+		}
+
+		int *endpoints = (int *)calloc(num_endpoints, sizeof(int));
+
+		for(int i = 0; i < num_endpoints; i++) {
+			while(true) {
+				int new_endpoint = random_int_range(1, num_possible_endpoints - 2);
+				bool valid_endpoint = true;
+				for(int j = 0; j < num_endpoints; j++) {
+					if(endpoints[j] != 0 && abs(endpoints[j] - new_endpoint) < 2) {
+						valid_endpoint = false;
+					}
+				}
+				if(valid_endpoint) {
+					endpoints[i] = new_endpoint;
+					break;
+				}
+			}
+		}
+
+		for(int i = 0; i < num_endpoints; i++) {
+			if(border_vector.y == 0) {
+				if(border_vector.x == -1) {
+					room->floor[endpoints[i]][ROOM_X_MIN] = PATH;
+				} else if (border_vector.x == 1) {
+					room->floor[endpoints[i]][ROOM_X_MAX] = PATH;
+				}
+			} else if(border_vector.x == 0) {
+				if(border_vector.y == -1) {
+					room->floor[ROOM_Y_MIN][endpoints[i]] = PATH;
+				} else if (border_vector.y == 1) {
+					room->floor[ROOM_Y_MAX][endpoints[i]] = PATH;
+				}
+			}
+		}
+		free(endpoints);
+	}
+}
+
+static void place_room_paths(struct room_t *room) {
+	place_square(room->floor, 1, 1, ROOM_HEIGHT - 2, ROOM_WIDTH - 2);
+	place_square(room->floor, 2, 2, ROOM_HEIGHT - 4, ROOM_WIDTH - 4);
+
+	place_square(room->floor, 5, 5, ROOM_HEIGHT - 10, ROOM_WIDTH - 10);
+	place_square(room->floor, 8, 8, ROOM_HEIGHT - 16, ROOM_WIDTH - 16);
+	// place_square(room->floor, 9, 9, ROOM_HEIGHT - 18, ROOM_WIDTH - 18);
+	place_random_paths(room->floor, 125, 175);
+	// place_square(room->floor, 3, 3, ROOM_HEIGHT - 6, ROOM_WIDTH - 6);
+}
+
+// why do we need to pass the player?
+// because we don't want to place entities to close to the player
+// We don't want the player to enter the room and get immediately swarmed 
+void place_room_entities(struct room_t *room, struct player_t *player) {
+	const int entity_count = 10;
+
+	for(int i = 0; i < entity_count; i++) {
+		struct pos_t candidate_mob_pos = {random_int_range(ROOM_Y_MIN, ROOM_Y_MAX), random_int_range(ROOM_X_MIN, ROOM_X_MAX)};
+		while(room->floor[candidate_mob_pos.y][candidate_mob_pos.x] == FLOOR_NONE
+						|| room->entities[candidate_mob_pos.y][candidate_mob_pos.x] != ENTITY_NONE
+						|| distance(candidate_mob_pos.y, candidate_mob_pos.x, player->y, player->x) < 4
+		) {
+			candidate_mob_pos.y = random_int_range(ROOM_Y_MIN, ROOM_Y_MAX);
+			candidate_mob_pos.x = random_int_range(ROOM_X_MIN, ROOM_X_MAX);
+		}
+		room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = CREATURE;
+		if(chance(0.33))
+			room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = CREATURE;
+		else if(chance(0.5))
+			room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = AGILE;
+		else
+			room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = BRUTE;
+	}
+		room->entities[ROOM_Y_MAX / 2][ROOM_X_MAX / 2] = TURRET;
+}
+
+void place_room_collectibles(struct room_t *room, struct player_t *player) {
+	room->collectibles[2][2] = ARROW_PICKUP;
+	room->collectibles[2][10] = WINGS_PICKUP;
+	room->collectibles[2][15] = FOOD_PICKUP;
+	room->collectibles[2][20] = NATURAL_REGEN_PICKUP;
+}
+
+struct room_t *create_new_room(int y, int x)
+{
+	struct room_t *new_room = calloc(1, sizeof(struct room_t));
+	char floor_layer[ROOM_HEIGHT][ROOM_WIDTH];
+	char entities_layer[ROOM_HEIGHT][ROOM_WIDTH];
+	char collectibles_layer[ROOM_HEIGHT][ROOM_WIDTH];
+	for(int row = 0; row < ROOM_HEIGHT; row++) {
+		for(int col = 0; col < ROOM_WIDTH; col++) {
+			floor_layer[row][col] = FLOOR_NONE;
+			entities_layer[row][col] = ENTITY_NONE;
+			collectibles_layer[row][col] = COLLECTIBLE_NONE;
+		}
+	}
+	new_room->y = y;
+	new_room->x = x;
+	new_room->has_been_entered = FALSE;
+	new_room->has_paths = FALSE;
+	memcpy(new_room->floor, floor_layer, sizeof new_room->floor);
+	memcpy(new_room->entities, entities_layer, sizeof new_room->entities);
+	memcpy(new_room->collectibles, collectibles_layer, sizeof new_room->collectibles);
+
+	return new_room;
+}
+
+struct world_t *create_new_world(void)
+{
+	struct world_t *new_world = calloc(1, sizeof(struct world_t));
+	for(int y = 0; y < WORLD_HEIGHT; y++) {
+		for(int x = 0; x < WORLD_WIDTH; x++) {
+    			struct room_t *new_room = create_new_room(y, x);
+			new_world->rooms[y][x] = new_room;
+		}
+	}
+	for(int y = 0; y < WORLD_HEIGHT; y++) {
+		for(int x = 0; x < WORLD_WIDTH; x++) {
+			place_room_endpoints(new_world->rooms[y][x], new_world);
+			place_room_paths(new_world->rooms[y][x]);
+			new_world->rooms[y][x]->has_paths = true;
+		}
+	}
+	return new_world;
+}
+
+void free_world(struct world_t *world) {
+	for(int row = WORLD_Y_MIN; row < WORLD_HEIGHT; row++) {
+		for(int col = WORLD_X_MIN; col < WORLD_WIDTH; col++) {
+			free(world->rooms[row][col]);
+		}
+	}
+	free(world);
+}
+
