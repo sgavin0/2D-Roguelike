@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/stefan/projects/roguelike/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

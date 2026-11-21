@@ -1,3 +1,0 @@
-/home/stefan/projects/roguelike/CMakeFiles/roguelike.dir
-/home/stefan/projects/roguelike/CMakeFiles/edit_cache.dir
-/home/stefan/projects/roguelike/CMakeFiles/rebuild_cache.dir
