@@ -12,38 +12,7 @@ gcc roguelike.c -o roguelike -lncurses -lm
 
 #include "const.h"
 #include "util.h"
-
-#define KEY_ESCAPE 27
-InputType get_input() {
-	int c;
-	c = getch();
-	switch(c) {
-		case KEY_LEFT: case 'a': case 'h':
-			return INPUT_LEFT;
-			break;
-		case KEY_UP: case 'w': case 'k':
-			return INPUT_UP;
-			break;
-		case KEY_RIGHT: case 'd': case 'l':
-			return INPUT_RIGHT;
-			break;
-		case KEY_DOWN: case 's': case 'j':
-			return INPUT_DOWN;
-			break;
-		case 'q':
-			return INPUT_ESCAPE;
-			break;
-		case 'e': case 'i':
-			return INPUT_INVENTORY;
-			break;
-		case KEY_ENTER: case '\r': case '\n': case ' ':
-			return INPUT_SELECT;
-			break;
-		default:
-			return INPUT_NONE;
-			break;
-	}
-}
+#include "input.h"
 
 // from https://tldp.org/HOWTO/NCURSES-Programming-HOWTO/windows.html
 WINDOW *create_new_win(int height, int width, int starty, int startx)

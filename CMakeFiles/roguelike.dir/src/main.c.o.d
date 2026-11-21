@@ -64,4 +64,5 @@ CMakeFiles/roguelike.dir/src/main.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /home/stefan/projects/roguelike/src/const.h \
- /home/stefan/projects/roguelike/src/util.h
+ /home/stefan/projects/roguelike/src/util.h \
+ /home/stefan/projects/roguelike/src/input.h

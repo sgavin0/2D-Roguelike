@@ -85,12 +85,12 @@ clean: CMakeFiles/roguelike.dir/clean
 CMakeFiles/roguelike.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/stefan/projects/roguelike/CMakeFiles --progress-num=1,2,3,4 "Built target roguelike"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/stefan/projects/roguelike/CMakeFiles --progress-num=1,2,3,4,5 "Built target roguelike"
 .PHONY : CMakeFiles/roguelike.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/roguelike.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/stefan/projects/roguelike/CMakeFiles 4
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/stefan/projects/roguelike/CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/roguelike.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/stefan/projects/roguelike/CMakeFiles 0
 .PHONY : CMakeFiles/roguelike.dir/rule
@@ -102,7 +102,7 @@ roguelike: CMakeFiles/roguelike.dir/rule
 # codegen rule for target.
 CMakeFiles/roguelike.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/stefan/projects/roguelike/CMakeFiles --progress-num=1,2,3,4 "Finished codegen for target roguelike"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/stefan/projects/roguelike/CMakeFiles --progress-num=1,2,3,4,5 "Finished codegen for target roguelike"
 .PHONY : CMakeFiles/roguelike.dir/codegen
 
 # clean rule for target.

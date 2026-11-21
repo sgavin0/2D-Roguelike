@@ -153,6 +153,30 @@ src/const.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/src/const.c.s
 .PHONY : src/const.c.s
 
+src/input.o: src/input.c.o
+.PHONY : src/input.o
+
+# target to build an object file
+src/input.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/src/input.c.o
+.PHONY : src/input.c.o
+
+src/input.i: src/input.c.i
+.PHONY : src/input.i
+
+# target to preprocess a source file
+src/input.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/src/input.c.i
+.PHONY : src/input.c.i
+
+src/input.s: src/input.c.s
+.PHONY : src/input.s
+
+# target to generate assembly for a file
+src/input.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/roguelike.dir/build.make CMakeFiles/roguelike.dir/src/input.c.s
+.PHONY : src/input.c.s
+
 src/main.o: src/main.c.o
 .PHONY : src/main.o
 
@@ -213,6 +237,9 @@ help:
 	@echo "... src/const.o"
 	@echo "... src/const.i"
 	@echo "... src/const.s"
+	@echo "... src/input.o"
+	@echo "... src/input.i"
+	@echo "... src/input.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

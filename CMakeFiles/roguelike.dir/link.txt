@@ -1,1 +1,1 @@
-/usr/bin/cc -Wl,--dependency-file=CMakeFiles/roguelike.dir/link.d CMakeFiles/roguelike.dir/src/main.c.o CMakeFiles/roguelike.dir/src/const.c.o CMakeFiles/roguelike.dir/src/util.c.o -o roguelike  -lncurses -lm
+/usr/bin/cc -Wl,--dependency-file=CMakeFiles/roguelike.dir/link.d CMakeFiles/roguelike.dir/src/main.c.o CMakeFiles/roguelike.dir/src/const.c.o CMakeFiles/roguelike.dir/src/util.c.o CMakeFiles/roguelike.dir/src/input.c.o -o roguelike  -lncurses -lm

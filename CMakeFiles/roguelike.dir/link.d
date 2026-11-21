@@ -5,6 +5,7 @@ roguelike: \
   CMakeFiles/roguelike.dir/src/main.c.o \
   CMakeFiles/roguelike.dir/src/const.c.o \
   CMakeFiles/roguelike.dir/src/util.c.o \
+  CMakeFiles/roguelike.dir/src/input.c.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libncurses.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libncurses.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libncurses.so \
@@ -48,6 +49,8 @@ CMakeFiles/roguelike.dir/src/main.c.o:
 CMakeFiles/roguelike.dir/src/const.c.o:
 
 CMakeFiles/roguelike.dir/src/util.c.o:
+
+CMakeFiles/roguelike.dir/src/input.c.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libncurses.so:
 

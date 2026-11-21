@@ -2,6 +2,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/roguelike.dir/link.d"
   "CMakeFiles/roguelike.dir/src/const.c.o"
   "CMakeFiles/roguelike.dir/src/const.c.o.d"
+  "CMakeFiles/roguelike.dir/src/input.c.o"
+  "CMakeFiles/roguelike.dir/src/input.c.o.d"
   "CMakeFiles/roguelike.dir/src/main.c.o"
   "CMakeFiles/roguelike.dir/src/main.c.o.d"
   "CMakeFiles/roguelike.dir/src/util.c.o"
