@@ -128,3 +128,4 @@ extern const struct pos_t VECTOR_DOWN_RIGHT;
 extern const struct pos_t VECTOR_DOWN;
 extern const struct pos_t VECTOR_DOWN_LEFT;
 extern const struct pos_t VECTOR_ZERO;
+

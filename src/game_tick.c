@@ -187,7 +187,7 @@ void environment_tick(struct player_t *player) {
 	
 }
 
-void move_player(struct player_t *player, struct world_t *world, InputType input) {
+void player_tick(struct player_t *player, struct world_t *world, InputType input) {
 	struct room_t *room = player->current_room;
 	room->has_been_entered = TRUE;
 

@@ -92,7 +92,7 @@ static void place_room_endpoints(struct room_t *room, struct world_t *world) {
 			num_endpoints = random_int_range(ROOM_WIDTH / 20, ROOM_WIDTH / 10);
 		}
 
-		int *endpoints = (int *)calloc(num_endpoints, sizeof(int));
+		int endpoints[num_endpoints];
 
 		for(int i = 0; i < num_endpoints; i++) {
 			while(true) {
@@ -125,7 +125,6 @@ static void place_room_endpoints(struct room_t *room, struct world_t *world) {
 				}
 			}
 		}
-		free(endpoints);
 	}
 }
 

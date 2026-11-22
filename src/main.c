@@ -65,7 +65,7 @@ int main(void)
 		InputType input = get_input();
 		switch (input) {
 			case INPUT_LEFT: case INPUT_UP: case INPUT_RIGHT: case INPUT_DOWN:
-				move_player(player, world, input);
+				player_tick(player, world, input);
 				display_game(game_window, bottom_window, side_window, world, player);
 				break;
 			case INPUT_INVENTORY:
