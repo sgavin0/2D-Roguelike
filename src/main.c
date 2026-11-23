@@ -46,6 +46,10 @@ int main(void)
 	keypad(stdscr, TRUE); // enables extended charater input (function keys, numpad)
 	nodelay(stdscr, FALSE);
 	curs_set(0); // cursor appearance (0: invisible, 1: normal, 2: strong)
+	// default is 1000ms
+	// can't be set to 0 because the esc key code is also used by NCURSES for certain
+	// multi key inputs like arrows
+	set_escdelay(25);
 	if(has_colors() == false) {
 		endwin();
 		printf("Your terminal doesn't support colors");

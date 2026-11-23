@@ -1,10 +1,11 @@
 #include "const.h"
+#include <ctype.h>
 
 #define KEY_ESCAPE 27
 InputType get_input() {
 	int c;
 	c = getch();
-	switch(c) {
+	switch(tolower(c)) { // tolower() so caps lock isn't a problem
 		case KEY_LEFT: case 'a': case 'h':
 			return INPUT_LEFT;
 			break;
@@ -17,7 +18,7 @@ InputType get_input() {
 		case KEY_DOWN: case 's': case 'j':
 			return INPUT_DOWN;
 			break;
-		case 'q':
+		case 'q': case KEY_ESCAPE:
 			return INPUT_ESCAPE;
 			break;
 		case 'e': case 'i':
