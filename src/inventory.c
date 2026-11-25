@@ -62,32 +62,48 @@ static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 	wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
 	werase(game_window);
 	box(game_window, 0, 0);
-	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
-	mvwaddch(game_window, ROOM_HEIGHT / 2, ROOM_WIDTH / 2, '@');
-	for(int row = 0; row < ROOM_HEIGHT; row++) {
-		for(int col = 0; col < ROOM_WIDTH; col++) {
-			char c = '#';
-			if(row - WORLD_HEIGHT / 2 == 0 || col - WORLD_WIDTH / 2 == 0)
-				c = '*';
-			mvwaddch(game_window, row + 1, col + 1, c);
-
-		}
-	}
-	wrefresh(game_window);
 
 	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
 	werase(bottom_window);
 	box(bottom_window, 0, 0);
 	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
 
-	mvwprintw(bottom_window, 1, 1, "Room pos: (%d, %d)",
-	   				(room->x - WORLD_WIDTH / 2) * 1, (room->y - WORLD_HEIGHT / 2) * -1);
-	mvwprintw(bottom_window, 2, 1, "Use up and down to scroll map");
-	wrefresh(bottom_window);
 
 	while(true) {
+		mvwaddch(game_window, ROOM_HEIGHT / 2, ROOM_WIDTH / 2, '@');
+		for(int row = 0; row < ROOM_HEIGHT && row < WORLD_HEIGHT; row++) {
+			for(int col = 0; col < ROOM_WIDTH && col < WORLD_WIDTH; col++) {
+				char c = '#';
+				if(row - WORLD_HEIGHT / 2 == 0 || col - WORLD_WIDTH / 2 == 0)
+					c = '*';
+				mvwaddch(game_window, row + 1, col + 1, c);
+
+			}
+		}
+		wrefresh(game_window);
+
+		mvwprintw(bottom_window, 1, 1, "Room pos: (%d, %d)    ", (room->x - WORLD_WIDTH / 2) * 1, (room->y - WORLD_HEIGHT / 2) * -1);
+		mvwprintw(bottom_window, 2, 1, "Map pos: (%d, %d)    ", (map_pos.x - WORLD_WIDTH / 2) * 1, (map_pos.y - WORLD_HEIGHT / 2) * -1);
+		mvwprintw(bottom_window, 3, 1, "Use up and down to scroll map");
+		wrefresh(bottom_window);
 		InputType input = get_input();
 		switch(input) {
+			case INPUT_LEFT:
+				if(map_pos.x > WORLD_X_MIN)
+					map_pos.x -= 1;
+				break;
+			case INPUT_UP:
+				if(map_pos.y > WORLD_Y_MIN)
+					map_pos.y -= 1;
+				break;
+			case INPUT_RIGHT:
+				if(map_pos.x < WORLD_X_MAX)
+					map_pos.x += 1;
+				break;
+			case INPUT_DOWN:
+				if(map_pos.y < WORLD_Y_MAX)
+					map_pos.y += 1;
+				break;
 			case INPUT_ESCAPE:
 				return;
 			default:
