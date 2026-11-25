@@ -8,11 +8,10 @@
 static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	display_game(game_window, bottom_window, side_window, world, player);
 
-	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK);
+	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
 	werase(bottom_window);
 	box(bottom_window, 0, 0);
-	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK);
-	wattron(bottom_window, A_BOLD);
+	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NONE);
 	mvwprintw(bottom_window, 1, 1, "Select direction (left, up, right, down)");
 	wrefresh(bottom_window);
 	while(true) {
@@ -55,18 +54,17 @@ static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW 
 static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	struct pos_t map_pos = {player->y, player->x};
 	
-	wset_color(game_window, COLOR_WHITE, COLOR_BLACK);
+	wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
 	werase(game_window);
 	box(game_window, 0, 0);
-	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK);
+	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NONE);
 	mvwaddch(game_window, ROOM_HEIGHT / 2, ROOM_WIDTH / 2, '@');
 	wrefresh(game_window);
 
-	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK);
+	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
 	werase(bottom_window);
 	box(bottom_window, 0, 0);
-	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK);
-	wattron(bottom_window, A_BOLD);
+	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NONE);
 	mvwprintw(bottom_window, 1, 1, "(TODO) Use left, up, right, down to move around the map");
 	wrefresh(bottom_window);
 	while(true) {
@@ -107,19 +105,18 @@ void open_player_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 	while(true) {
 		werase(game_window);
 		werase(bottom_window);
-		wset_color(game_window, COLOR_WHITE, COLOR_BLACK);
-		wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK);
+		wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
+		wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
 		box(game_window, 0 , 0);
 		box(bottom_window, 0 , 0);
 
-		wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK);
-		wattron(bottom_window, A_BOLD);
+		wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NONE);
 		mvwprintw(bottom_window, 1, 1, "Choose item");
 		for(int i = 0; i < ITEM_TYPE_COUNT; i++) {
 			if(i == selected_item) {
-				wset_color(game_window, COLOR_BLUE, COLOR_BLACK);
+				wset_color(game_window, COLOR_BLUE, COLOR_BLACK, A_NONE);
 				mvwprintw(game_window, i + 1, 2, ">");
-				wset_color(game_window, COLOR_WHITE, COLOR_BLACK);
+				wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
 			}
 			mvwprintw(game_window, i + 1, 4, "%s: %d    ", ITEM_NAMES[i], player->items[i]);
 		}

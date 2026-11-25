@@ -21,7 +21,9 @@ static int color_pair_count = 0;
     printf("NCURSES_EXT_COLORS is NOT defined!\n");
 #endif
 */
-void wset_color(WINDOW *window, int fg, int bg) {
+void wset_color(WINDOW *window, int fg, int bg, int attrs) {
+	wattron(window, attrs);
+
 	for (int i = 0; i < color_pair_count; i++) {
 		if (fg == color_pairs[i].fg && bg == color_pairs[i].bg) {
 			wcolor_set(window, i + 1, NULL);
