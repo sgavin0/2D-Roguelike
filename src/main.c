@@ -33,6 +33,7 @@ struct player_t *create_new_player(struct world_t *world) {
 	new_player->x = 1;
 	new_player->moves = 1;
 	new_player->current_room = world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X];
+	new_player->items[MAP] = 1;
 	return new_player;
 }
 

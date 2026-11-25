@@ -51,8 +51,40 @@ static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW 
 	}
 }
 
+// TODO:
+static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
+	struct pos_t map_pos = {player->y, player->x};
+	
+	wset_color(game_window, COLOR_WHITE, COLOR_BLACK);
+	werase(game_window);
+	box(game_window, 0, 0);
+	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK);
+	mvwaddch(game_window, ROOM_HEIGHT / 2, ROOM_WIDTH / 2, '@');
+	wrefresh(game_window);
+
+	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK);
+	werase(bottom_window);
+	box(bottom_window, 0, 0);
+	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK);
+	wattron(bottom_window, A_BOLD);
+	mvwprintw(bottom_window, 1, 1, "(TODO) Use left, up, right, down to move around the map");
+	wrefresh(bottom_window);
+	while(true) {
+		InputType input = get_input();
+		switch(input) {
+			case INPUT_ESCAPE:
+				return;
+			default:
+				continue;
+		}
+	}
+}
+
 static void use_player_item(ItemType selected_item, WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	switch(selected_item) {
+		case MAP:
+			use_player_map(game_window, bottom_window, side_window, world, player);
+			break;
 		case ARROW:
 			use_player_arrow(game_window, bottom_window, side_window, world, player);
 			break;
@@ -75,13 +107,10 @@ void open_player_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 	while(true) {
 		werase(game_window);
 		werase(bottom_window);
-		werase(side_window);
 		wset_color(game_window, COLOR_WHITE, COLOR_BLACK);
 		wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK);
-		wset_color(side_window, COLOR_WHITE, COLOR_BLACK);
 		box(game_window, 0 , 0);
 		box(bottom_window, 0 , 0);
-		box(side_window, 0 , 0);
 
 		wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK);
 		wattron(bottom_window, A_BOLD);

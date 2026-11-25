@@ -57,6 +57,7 @@ typedef enum {
 } CollectibleType;
 
 typedef enum {
+	MAP,
 	ARROW,
 	WINGS,
 	FOOD,
