@@ -52,6 +52,7 @@ typedef enum {
 	ARROW_PICKUP,
 	WINGS_PICKUP,
 	FOOD_PICKUP,
+	STALL_PICKUP,
 	NATURAL_REGEN_PICKUP,
 	COLLECTIBLE_TYPE_COUNT
 } CollectibleType;
@@ -61,6 +62,7 @@ typedef enum {
 	ARROW,
 	WINGS,
 	FOOD,
+	STALL,
 	ITEM_TYPE_COUNT,
 	ITEM_NONE
 } ItemType;

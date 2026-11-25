@@ -246,5 +246,6 @@ void player_tick(struct player_t *player, struct world_t *world, InputType input
 	if(player->effect_durations[NATURAL_REGEN] && player->elapsed_effect_durations[NATURAL_REGEN] % 30 == 0 && player->health < MAX_HEALTH) {
 		player->health++;
 	}
+
 	player->moves++;
 }

@@ -68,7 +68,6 @@ static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 	box(bottom_window, 0, 0);
 	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
 
-
 	while(true) {
 		mvwaddch(game_window, ROOM_HEIGHT / 2, ROOM_WIDTH / 2, '@');
 		for(int row = 0; row < ROOM_HEIGHT && row < WORLD_HEIGHT; row++) {
@@ -127,6 +126,11 @@ static void use_player_item(ItemType selected_item, WINDOW *game_window, WINDOW 
 		case FOOD:
 			player->items[FOOD]--;
 			player->health++;
+			break;
+		case STALL:
+			environment_tick(player);
+			player->items[STALL]--;
+			player->moves++;
 			break;
 		default:
 			break;

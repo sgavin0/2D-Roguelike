@@ -170,6 +170,7 @@ void place_room_collectibles(struct room_t *room, struct player_t *player) {
 	room->collectibles[2][10] = WINGS_PICKUP;
 	room->collectibles[2][15] = FOOD_PICKUP;
 	room->collectibles[2][20] = NATURAL_REGEN_PICKUP;
+	room->collectibles[2][25] = STALL_PICKUP;
 }
 
 struct room_t *create_new_room(int y, int x)
