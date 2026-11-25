@@ -1,5 +1,4 @@
 #pragma once
-#include "color.h"
 #include <ncurses.h>
 
 struct pos_t {
@@ -115,7 +114,6 @@ struct player_t {
 extern const int FLOOR_TILES[FLOOR_TYPE_COUNT];
 extern const int ENTITY_TILES[ENTITY_TYPE_COUNT];
 extern const int COLLECTIBLE_TILES[COLLECTIBLE_TYPE_COUNT];
-extern const struct color_set_t *COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT];
 extern const char* COLLECTIBLE_NAMES[COLLECTIBLE_TYPE_COUNT];
 extern const ItemType COLLECTIBLE_PICKUPS[COLLECTIBLE_TYPE_COUNT];
 extern const EffectType COLLECTIBLE_EFFECTS[COLLECTIBLE_TYPE_COUNT];

@@ -30,7 +30,7 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 		}
 	}
 
-	wset_color(game_window, COLOR_RED, COLOR_BLACK, A_NORMAL);
+	wset_color_set(game_window, COLOR_SET_ENTITY);
 	for(int row = 0; row < ROOM_HEIGHT; row++) {
 		for(int col = 0; col < ROOM_WIDTH; col++) {
 			if(room->entities[row][col] != ENTITY_NONE) {
@@ -41,6 +41,7 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 
 	wset_color(game_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
 	mvwaddch(game_window, player->y + 1, player->x + 1, '@');
+
 	// draw a red border on any border adjacent to an already entered room, to help the player out a little bit
 	wset_color(game_window, COLOR_RED, COLOR_BLACK, A_NORMAL);
 	if(pos_in_world(room->y, room->x - 1) && world->rooms[room->y][room->x - 1]->has_been_entered) {
