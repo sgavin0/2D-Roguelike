@@ -1,5 +1,21 @@
 #pragma once
-// #include <ncurses.h>
 #include <ncursesw/ncurses.h>
 
-void wset_color(WINDOW *win, int fg, int bg, int attrs);
+struct color_set_t {
+	int fg;
+	int bg;
+	int attrs;
+};
+
+void wset_color(WINDOW *window, int fg, int bg, int attrs);
+void wset_color_set(WINDOW *window, struct color_set_t color_set);
+
+extern const struct color_set_t COLOR_SET_BORDER;
+extern const struct color_set_t COLOR_SET_MENU_TEXT;
+
+extern const struct color_set_t COLOR_SET_ARROW;
+extern const struct color_set_t COLOR_SET_FOOD;
+extern const struct color_set_t COLOR_SET_WINGS;
+extern const struct color_set_t COLOR_SET_NATURAL_REGEN;
+extern const struct color_set_t COLOR_SET_STALL;
+

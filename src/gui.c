@@ -8,9 +8,9 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 	werase(game_window);
 	werase(bottom_window);
 	werase(side_window);
-	wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
-	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
-	wset_color(side_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
+	wset_color_set(game_window, COLOR_SET_BORDER);
+	wset_color_set(bottom_window, COLOR_SET_BORDER);
+	wset_color_set(side_window, COLOR_SET_BORDER);
 	box(game_window, 0 , 0);
 	box(bottom_window, 0 , 0);
 	box(side_window, 0 , 0);
@@ -24,7 +24,7 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 	for(int row = 0; row < ROOM_HEIGHT; row++) {
 		for(int col = 0; col < ROOM_WIDTH; col++) {
 			if(room->collectibles[row][col] != COLLECTIBLE_NONE) {
-				wset_color(game_window, COLLECTIBLE_COLORS[room->collectibles[row][col]], COLOR_BLACK, 0);
+				wset_color_set(game_window, *COLLECTIBLE_COLOR_SETS[room->collectibles[row][col]]);
 				mvwaddch(game_window, row + 1, col + 1, COLLECTIBLE_TILES[room->collectibles[row][col]]);
 			}
 		}
@@ -56,14 +56,14 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 		mvwhline(game_window, ROOM_HEIGHT + 1, 8, 0, ROOM_WIDTH - 16);
 	}
 
-	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
+	wset_color_set(bottom_window, COLOR_SET_MENU_TEXT);
 	mvwprintw(bottom_window, 1, 1, "Room pos: (%d, %d)",
 	   				(room->x - WORLD_WIDTH / 2) * 1, (room->y - WORLD_HEIGHT / 2) * -1);
 	for(int i = 0; i < EFFECT_TYPE_COUNT; i++) {
 		mvwprintw(bottom_window, 2 + i, 1, "%s duration: %d    ", EFFECT_NAMES[i], player->effect_durations[i]);
 	}
 
-	wset_color(side_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
+	wset_color_set(side_window, COLOR_SET_MENU_TEXT);
 	mvwprintw(side_window, 1, 1, "Health: %d    ", player->health);
 	mvwprintw(side_window, 3, 1, "Inventory: ");
 	for(int i = 0; i < ITEM_TYPE_COUNT; i++) {
