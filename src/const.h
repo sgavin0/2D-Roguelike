@@ -29,6 +29,13 @@ struct pos_t {
 #define MAX_HEALTH 20
 
 typedef enum {
+	ROOM_DEFAULT,
+	ROOM_STORE,
+	ROOM_HELL,
+	ROOM_OASIS,
+} RoomType;
+
+typedef enum {
 	FLOOR_NONE,
 	PATH,
 	FLOOR_TYPE_COUNT
@@ -94,6 +101,7 @@ struct room_t {
 	char floor[ROOM_HEIGHT][ROOM_WIDTH];
 	char entities[ROOM_HEIGHT][ROOM_WIDTH];
 	char collectibles[ROOM_HEIGHT][ROOM_WIDTH];
+	RoomType room_type;
 };
 
 struct world_t {

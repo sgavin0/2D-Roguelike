@@ -48,139 +48,155 @@ static void check_player_pickup(struct player_t *player) {
 	player->current_room->collectibles[player->y][player->x] = COLLECTIBLE_NONE;
 }
 
-static void update_entity(struct player_t *player, EntityType entity_type, struct pos_t entity_pos) {
-	if(entity_type == ARROW_LEFT || entity_type == ARROW_UP
-				|| entity_type == ARROW_RIGHT || entity_type == ARROW_DOWN
-	) {
-		struct pos_t new_pos;
-		switch (entity_type) {
-			case ARROW_LEFT:
-				new_pos = add_pos(entity_pos, VECTOR_LEFT);
-				break;
-			case ARROW_UP:
-				new_pos = add_pos(entity_pos, VECTOR_UP);
-				break;
-			case ARROW_RIGHT:
-				new_pos = add_pos(entity_pos, VECTOR_RIGHT);
-				break;
-			case ARROW_DOWN:
-				new_pos = add_pos(entity_pos, VECTOR_DOWN);
-				break;
-			default:
-				break;
-		}
-		player->current_room->entities[entity_pos.y][entity_pos.x] = ENTITY_NONE;
-		if(!pos_in_room(new_pos.y, new_pos.x)) {
-			return;
-		}
-		if(player->current_room->entities[new_pos.y][new_pos.x] != ENTITY_NONE)
-			player->current_room->entities[new_pos.y][new_pos.x] = ENTITY_NONE;
-		player->current_room->entities[new_pos.y][new_pos.x] = entity_type;
-		return;
-	}
-
-	if(entity_type == TURRET) {
-		struct pos_t arrow_pos;
-		EntityType entity_type = ENTITY_NONE;
-		if((player->moves + 3) % 4 == 0) {
-			arrow_pos = add_pos(entity_pos, VECTOR_LEFT);
-			entity_type = ARROW_LEFT;
-		} else if((player->moves + 2) % 4 == 0) {
-			arrow_pos = add_pos(entity_pos, VECTOR_UP);
-			entity_type = ARROW_UP;
-		} else if((player->moves + 1) % 4 == 0) {
-			arrow_pos = add_pos(entity_pos, VECTOR_RIGHT);
-			entity_type = ARROW_RIGHT;
-		} else if((player->moves + 0) % 4 == 0) {
-			arrow_pos = add_pos(entity_pos, VECTOR_DOWN);
-			entity_type = ARROW_DOWN;
-		}
-		if(pos_in_room(arrow_pos.y, arrow_pos.x)) {
-			player->current_room->entities[arrow_pos.y][arrow_pos.x] = entity_type;
-		}
-		return;
-	}
-
-	int num_possible_moves = entity_type == AGILE ? 8 : 4;
-	struct pos_t possible_moves[num_possible_moves];
-	if(num_possible_moves == 8) {
-		possible_moves[0] = add_pos(entity_pos, VECTOR_LEFT);
-		possible_moves[1] = add_pos(entity_pos, VECTOR_UP_LEFT);
-		possible_moves[2] = add_pos(entity_pos, VECTOR_UP);
-		possible_moves[3] = add_pos(entity_pos, VECTOR_UP_RIGHT);
-		possible_moves[4] = add_pos(entity_pos, VECTOR_RIGHT);
-		possible_moves[5] = add_pos(entity_pos, VECTOR_DOWN_RIGHT);
-		possible_moves[6] = add_pos(entity_pos, VECTOR_DOWN);
-		possible_moves[7] = add_pos(entity_pos, VECTOR_DOWN_LEFT);
-	} else {
-		possible_moves[0] = add_pos(entity_pos, VECTOR_LEFT);
-		possible_moves[1] = add_pos(entity_pos, VECTOR_UP);
-		possible_moves[2] = add_pos(entity_pos, VECTOR_RIGHT);
-		possible_moves[3] = add_pos(entity_pos, VECTOR_DOWN);
-	}
-
-	double current_distance = distance(entity_pos.y, entity_pos.x, player->y, player->x);
-	double min_distance = current_distance;
-	struct pos_t best_move = {-1, -1};
-	for(int i = 0; i < num_possible_moves; i++) {
-		if(!pos_in_room(possible_moves[i].y, possible_moves[i].x)
-					|| player->current_room->floor[possible_moves[i].y][possible_moves[i].x] != PATH
-					|| player->current_room->entities[possible_moves[i].y][possible_moves[i].x] != ENTITY_NONE
+static void update_arrows(struct player_t *player) {
+	struct room_t *room = player->current_room;
+	struct room_t old_room;
+	memcpy(&old_room, room, sizeof(struct room_t));
+	struct pos_t entity_pos;
+	EntityType entity_type;
+	for(int i = 0; get_entity(i, &old_room, &entity_pos) != ENTITY_NONE; i++) {
+		entity_type = room->entities[entity_pos.y][entity_pos.x];
+		if(entity_type == ARROW_LEFT || entity_type == ARROW_UP
+					|| entity_type == ARROW_RIGHT || entity_type == ARROW_DOWN
 		) {
-			continue;
-		}
-		double new_distance = distance(possible_moves[i].y, possible_moves[i].x, player->y, player->x);
-		if(new_distance < min_distance) {
-			min_distance = new_distance;
-			best_move = possible_moves[i];
-		}
-	}
-
-	// The brute is designed to sometimes walk off the map since it's dumb and stupid
-	// The idea came from a glitch in the OG version
-
-	// Originally it would just go whichever way was closest to the player but it died too often
-	// Instead we let the brute check all 4 directions and check if they are open and are closer to the player,
-	// just like with the other mobs, and if the brute finds a valid direction we move the brute there
-	// if no, we do one last check to make sure it isn't being blocked by another entity. If still no,
-	// remove the brute.
-	if(current_distance == min_distance && entity_type == BRUTE) {
-		bool clear_brute = true;
-		for(int i = 0; i < num_possible_moves; i++) {
-			if(!pos_in_room(possible_moves[i].y, possible_moves[i].x)) {
+			struct pos_t new_pos;
+			switch (entity_type) {
+				case ARROW_LEFT:
+					new_pos = add_pos(entity_pos, VECTOR_LEFT);
+					break;
+				case ARROW_UP:
+					new_pos = add_pos(entity_pos, VECTOR_UP);
+					break;
+				case ARROW_RIGHT:
+					new_pos = add_pos(entity_pos, VECTOR_RIGHT);
+					break;
+				case ARROW_DOWN:
+					new_pos = add_pos(entity_pos, VECTOR_DOWN);
+					break;
+				default:
+					break;
+			}
+			room->entities[entity_pos.y][entity_pos.x] = ENTITY_NONE;
+			if(!pos_in_room(new_pos.y, new_pos.x)) {
 				continue;
 			}
-			// if another entity is blocking the brute, make sure it isn't cleared
-			if(player->current_room->entities[possible_moves[i].y][possible_moves[i].x] != ENTITY_NONE 
-			&& distance(possible_moves[i].y, possible_moves[i].x, player->y, player->x) < min_distance
+			if(room->entities[new_pos.y][new_pos.x] != ENTITY_NONE)
+				room->entities[new_pos.y][new_pos.x] = ENTITY_NONE;
+			room->entities[new_pos.y][new_pos.x] = entity_type;
+			continue;
+		}
+	}
+}
+
+static void update_mobs(struct player_t *player) {
+	struct room_t *room = player->current_room;
+	struct room_t old_room;
+	memcpy(&old_room, room, sizeof(struct room_t));
+	struct pos_t entity_pos;
+	EntityType entity_type;
+	for(int i = 0; get_entity(i, &old_room, &entity_pos) != ENTITY_NONE; i++) {
+		entity_type = room->entities[entity_pos.y][entity_pos.x];
+		if(entity_type == ARROW_LEFT || entity_type == ARROW_UP
+					|| entity_type == ARROW_RIGHT || entity_type == ARROW_DOWN)
+			continue;
+
+		if(entity_type == TURRET) {
+			struct pos_t arrow_pos;
+			EntityType entity_type = ENTITY_NONE;
+			if((player->moves + 3) % 4 == 0) {
+				arrow_pos = add_pos(entity_pos, VECTOR_LEFT);
+				entity_type = ARROW_LEFT;
+			} else if((player->moves + 2) % 4 == 0) {
+				arrow_pos = add_pos(entity_pos, VECTOR_UP);
+				entity_type = ARROW_UP;
+			} else if((player->moves + 1) % 4 == 0) {
+				arrow_pos = add_pos(entity_pos, VECTOR_RIGHT);
+				entity_type = ARROW_RIGHT;
+			} else if((player->moves + 0) % 4 == 0) {
+				arrow_pos = add_pos(entity_pos, VECTOR_DOWN);
+				entity_type = ARROW_DOWN;
+			}
+			if(pos_in_room(arrow_pos.y, arrow_pos.x)) {
+				room->entities[arrow_pos.y][arrow_pos.x] = entity_type;
+			}
+			continue;
+		}
+
+		int num_possible_moves = entity_type == AGILE ? 8 : 4;
+		struct pos_t possible_moves[num_possible_moves];
+		if(num_possible_moves == 8) {
+			possible_moves[0] = add_pos(entity_pos, VECTOR_LEFT);
+			possible_moves[1] = add_pos(entity_pos, VECTOR_UP_LEFT);
+			possible_moves[2] = add_pos(entity_pos, VECTOR_UP);
+			possible_moves[3] = add_pos(entity_pos, VECTOR_UP_RIGHT);
+			possible_moves[4] = add_pos(entity_pos, VECTOR_RIGHT);
+			possible_moves[5] = add_pos(entity_pos, VECTOR_DOWN_RIGHT);
+			possible_moves[6] = add_pos(entity_pos, VECTOR_DOWN);
+			possible_moves[7] = add_pos(entity_pos, VECTOR_DOWN_LEFT);
+		} else {
+			possible_moves[0] = add_pos(entity_pos, VECTOR_LEFT);
+			possible_moves[1] = add_pos(entity_pos, VECTOR_UP);
+			possible_moves[2] = add_pos(entity_pos, VECTOR_RIGHT);
+			possible_moves[3] = add_pos(entity_pos, VECTOR_DOWN);
+		}
+
+		double current_distance = distance(entity_pos.y, entity_pos.x, player->y, player->x);
+		double min_distance = current_distance;
+		struct pos_t best_move = {-1, -1};
+		for(int i = 0; i < num_possible_moves; i++) {
+			if(!pos_in_room(possible_moves[i].y, possible_moves[i].x)
+						|| room->floor[possible_moves[i].y][possible_moves[i].x] != PATH
+						|| room->entities[possible_moves[i].y][possible_moves[i].x] != ENTITY_NONE
 			) {
-				clear_brute = false;
+				continue;
+			}
+			double new_distance = distance(possible_moves[i].y, possible_moves[i].x, player->y, player->x);
+			if(new_distance < min_distance) {
+				min_distance = new_distance;
+				best_move = possible_moves[i];
 			}
 		}
-		if(clear_brute) {
-			player->current_room->entities[entity_pos.y][entity_pos.x] = ENTITY_NONE;
-			return;
+
+		// The brute is designed to sometimes walk off the map since it's dumb and stupid
+		// The idea came from a glitch in the OG version
+
+		// Originally it would just go whichever way was closest to the player but it died too often
+		// Instead we let the brute check all 4 directions and check if they are open and are closer to the player,
+		// just like with the other mobs, and if the brute finds a valid direction we move the brute there
+		// if no, we do one last check to make sure it isn't being blocked by another entity. If still no,
+		// remove the brute.
+		if(current_distance == min_distance && entity_type == BRUTE) {
+			bool clear_brute = true;
+			for(int i = 0; i < num_possible_moves; i++) {
+				if(!pos_in_room(possible_moves[i].y, possible_moves[i].x)) {
+					continue;
+				}
+				// if another entity is blocking the brute, make sure it isn't cleared
+				if(room->entities[possible_moves[i].y][possible_moves[i].x] != ENTITY_NONE 
+				&& distance(possible_moves[i].y, possible_moves[i].x, player->y, player->x) < min_distance
+				) {
+					clear_brute = false;
+				}
+			}
+			if(clear_brute) {
+				room->entities[entity_pos.y][entity_pos.x] = ENTITY_NONE;
+				continue;
+			}
+		}
+		if(current_distance != min_distance) {
+			room->entities[entity_pos.y][entity_pos.x] = ENTITY_NONE;
+			room->entities[best_move.y][best_move.x] = entity_type;
 		}
 	}
-	if(current_distance != min_distance) {
-		player->current_room->entities[entity_pos.y][entity_pos.x] = ENTITY_NONE;
-		player->current_room->entities[best_move.y][best_move.x] = entity_type;
-	}
-
 }
 
 void environment_tick(struct player_t *player) {
 	check_player_collision(player);
 
-	struct room_t *room = player->current_room;
-	struct room_t old_room;
-	memcpy(&old_room, room, sizeof(struct room_t));
-	struct pos_t entity_pos;
-	for(int i = 0; get_entity(i, &old_room, &entity_pos) != ENTITY_NONE; i++) {
-		// use the old room when calling update_entity(), that way we don't count mobs twice
-		EntityType entity_type = get_entity(i, &old_room, &entity_pos);
-		update_entity(player, entity_type, entity_pos);
-	}
+	// process arrows first, so that they may be more lethal
+	// Before I did this arrows would really struggle to actually kill mobs.
+	update_arrows(player);
+	update_mobs(player);
 
 	check_player_collision(player);
 	check_player_pickup(player);

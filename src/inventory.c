@@ -73,8 +73,12 @@ static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 		for(int row = 0; row < ROOM_HEIGHT && row < WORLD_HEIGHT; row++) {
 			for(int col = 0; col < ROOM_WIDTH && col < WORLD_WIDTH; col++) {
 				char c = '#';
-				if(row - WORLD_HEIGHT / 2 == 0 || col - WORLD_WIDTH / 2 == 0)
-					c = '*';
+				if(row - WORLD_HEIGHT / 2 == 0 && col - WORLD_WIDTH / 2 == 0)
+					c = '0';
+				else if(row - WORLD_HEIGHT / 2 == 0)
+					c = '=';
+				else if(col - WORLD_WIDTH / 2 == 0)
+					c = '|';
 				mvwaddch(game_window, row + 1, col + 1, c);
 
 			}

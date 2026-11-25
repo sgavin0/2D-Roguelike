@@ -24,13 +24,13 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 	for(int row = 0; row < ROOM_HEIGHT; row++) {
 		for(int col = 0; col < ROOM_WIDTH; col++) {
 			if(room->collectibles[row][col] != COLLECTIBLE_NONE) {
-				wset_color_set(game_window, *COLLECTIBLE_COLOR_SETS[room->collectibles[row][col]]);
+				wset_color_set(game_window, COLLECTIBLE_COLOR_SETS[room->collectibles[row][col]]);
 				mvwaddch(game_window, row + 1, col + 1, COLLECTIBLE_TILES[room->collectibles[row][col]]);
 			}
 		}
 	}
 
-	wset_color_set(game_window, COLOR_SET_ENTITY);
+	wset_color_set(game_window, COLOR_SET_ENTITIES);
 	for(int row = 0; row < ROOM_HEIGHT; row++) {
 		for(int col = 0; col < ROOM_WIDTH; col++) {
 			if(room->entities[row][col] != ENTITY_NONE) {
