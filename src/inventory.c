@@ -4,14 +4,15 @@
 #include "input.h"
 #include "gui.h"
 #include "game_tick.h"
+#include <ncurses.h>
 
 static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	display_game(game_window, bottom_window, side_window, world, player);
 
-	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
+	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
 	werase(bottom_window);
 	box(bottom_window, 0, 0);
-	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NONE);
+	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
 	mvwprintw(bottom_window, 1, 1, "Select direction (left, up, right, down)");
 	wrefresh(bottom_window);
 	while(true) {
@@ -51,22 +52,39 @@ static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW 
 }
 
 // TODO:
+//
+// for now let's make the assumption that the room will be less than 40 rooms wide
+// and thus horizontally will entirely fit into the window
 static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
-	struct pos_t map_pos = {player->y, player->x};
+	struct room_t *room = player->current_room;
+	struct pos_t map_pos = {room->y, room->x};
 	
-	wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
+	wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
 	werase(game_window);
 	box(game_window, 0, 0);
-	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NONE);
+	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
 	mvwaddch(game_window, ROOM_HEIGHT / 2, ROOM_WIDTH / 2, '@');
+	for(int row = 0; row < ROOM_HEIGHT; row++) {
+		for(int col = 0; col < ROOM_WIDTH; col++) {
+			char c = '#';
+			if(row - WORLD_HEIGHT / 2 == 0 || col - WORLD_WIDTH / 2 == 0)
+				c = '*';
+			mvwaddch(game_window, row + 1, col + 1, c);
+
+		}
+	}
 	wrefresh(game_window);
 
-	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
+	wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
 	werase(bottom_window);
 	box(bottom_window, 0, 0);
-	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NONE);
-	mvwprintw(bottom_window, 1, 1, "(TODO) Use left, up, right, down to move around the map");
+	wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
+
+	mvwprintw(bottom_window, 1, 1, "Room pos: (%d, %d)",
+	   				(room->x - WORLD_WIDTH / 2) * 1, (room->y - WORLD_HEIGHT / 2) * -1);
+	mvwprintw(bottom_window, 2, 1, "Use up and down to scroll map");
 	wrefresh(bottom_window);
+
 	while(true) {
 		InputType input = get_input();
 		switch(input) {
@@ -105,18 +123,18 @@ void open_player_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 	while(true) {
 		werase(game_window);
 		werase(bottom_window);
-		wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
-		wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
+		wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
+		wset_color(bottom_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
 		box(game_window, 0 , 0);
 		box(bottom_window, 0 , 0);
 
-		wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NONE);
+		wset_color(bottom_window, COLOR_YELLOW, COLOR_BLACK, A_NORMAL);
 		mvwprintw(bottom_window, 1, 1, "Choose item");
 		for(int i = 0; i < ITEM_TYPE_COUNT; i++) {
 			if(i == selected_item) {
-				wset_color(game_window, COLOR_BLUE, COLOR_BLACK, A_NONE);
+				wset_color(game_window, COLOR_BLUE, COLOR_BLACK, A_NORMAL);
 				mvwprintw(game_window, i + 1, 2, ">");
-				wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NONE);
+				wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
 			}
 			mvwprintw(game_window, i + 1, 4, "%s: %d    ", ITEM_NAMES[i], player->items[i]);
 		}
