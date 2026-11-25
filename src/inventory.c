@@ -1,6 +1,6 @@
-#include <ncurses.h>
 #include "const.h"
 #include "util.h"
+#include "color.h"
 #include "input.h"
 #include "gui.h"
 #include "game_tick.h"

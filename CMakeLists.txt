@@ -5,6 +5,7 @@ add_executable(roguelike
 	src/main.c 
 	src/const.c 
 	src/util.c 
+	src/color.c 
 	src/input.c
 	src/world_construction.c
 	src/game_tick.c
@@ -12,5 +13,8 @@ add_executable(roguelike
 	src/inventory.c
 )
 
-target_link_libraries(roguelike ncurses m)
 
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(NCURSESW REQUIRED IMPORTED_TARGET ncursesw)
+
+target_link_libraries(roguelike PRIVATE PkgConfig::NCURSESW m)

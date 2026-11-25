@@ -1,0 +1,43 @@
+#define _XOPEN_SOURCE_EXTENDED
+#include <ncursesw/ncurses.h>
+#include <stddef.h>
+#define MAX_COLOR_PAIRS 1000
+
+struct color_pair {
+	int fg;
+	int bg;
+};
+
+static struct color_pair color_pairs[MAX_COLOR_PAIRS];
+static int color_pair_count = 0;
+
+// TODO: make this work for extended colors
+// (that aren't 0000 0001, 0000 0002 up to 0000 0008, currently those work fine)
+// it seems to be because of NCURSES_EXT_COLORS not being defined
+/*
+#ifdef NCURSES_EXT_COLORS
+    printf("NCURSES_EXT_COLORS is defined (version %d)\n", NCURSES_EXT_COLORS);
+#else
+    printf("NCURSES_EXT_COLORS is NOT defined!\n");
+#endif
+*/
+void wset_color(WINDOW *window, int fg, int bg) {
+	for (int i = 0; i < color_pair_count; i++) {
+		if (fg == color_pairs[i].fg && bg == color_pairs[i].bg) {
+			wcolor_set(window, i + 1, NULL);
+			return;
+		}
+	}
+
+	int new_pair = color_pair_count + 1;
+	if (new_pair >= COLOR_PAIRS || color_pair_count >= MAX_COLOR_PAIRS) {
+		return;
+	}
+
+	if (init_extended_pair(new_pair, fg, bg) == OK) {
+		color_pairs[color_pair_count].fg = fg;
+		color_pairs[color_pair_count].bg = bg;
+		color_pair_count++;
+		wcolor_set(window, new_pair, NULL);
+	}
+}

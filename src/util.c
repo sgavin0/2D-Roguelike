@@ -3,22 +3,22 @@
 #include "const.h"
 #include <stdlib.h>
 
-#define MAX_COLORS 8
-static short color_pairs[MAX_COLORS][MAX_COLORS];
-static short next_pair = 1;
-void wset_color(WINDOW *win, short fg, short bg)
-{
-	if (color_pairs[fg][bg] == 0) {
-		if (next_pair >= COLOR_PAIRS) {
-		    return;
-		}
-		color_pairs[fg][bg] = next_pair;
-		init_pair(next_pair, fg, bg);
-		next_pair++;
-	}
-
-	wattron(win, COLOR_PAIR(color_pairs[fg][bg]));
-}
+// #define MAX_COLORS 8
+// static short color_pairs[MAX_COLORS][MAX_COLORS];
+// static short next_pair = 1;
+// void wset_color(WINDOW *win, short fg, short bg)
+// {
+// 	if (color_pairs[fg][bg] == 0) {
+// 		if (next_pair >= COLOR_PAIRS) {
+// 		    return;
+// 		}
+// 		color_pairs[fg][bg] = next_pair;
+// 		init_pair(next_pair, fg, bg);
+// 		next_pair++;
+// 	}
+//
+// 	wattron(win, COLOR_PAIR(color_pairs[fg][bg]));
+// }
 
 float random_float_range(float min, float max) {
 	float scale = (float)rand() / (float)RAND_MAX;

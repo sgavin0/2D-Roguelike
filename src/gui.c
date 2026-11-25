@@ -1,4 +1,5 @@
 #include "const.h"
+#include "color.h"
 #include "util.h"
 
 void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window,

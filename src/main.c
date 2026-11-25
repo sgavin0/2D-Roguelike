@@ -65,7 +65,6 @@ int main(void)
 	struct world_t *world = create_new_world();
 	struct player_t *player = create_new_player(world);
 	display_game(game_window, bottom_window, side_window, world, player);
-
 	while(true) {
 		InputType input = get_input();
 		switch (input) {
