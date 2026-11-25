@@ -5,6 +5,7 @@
 #include "gui.h"
 #include "game_tick.h"
 #include <ncurses.h>
+#include <ncursesw/ncurses.h>
 
 static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	display_game(game_window, bottom_window, side_window, world, player);
@@ -73,7 +74,14 @@ static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 		for(int row = 0; row < ROOM_HEIGHT && row < WORLD_HEIGHT; row++) {
 			for(int col = 0; col < ROOM_WIDTH && col < WORLD_WIDTH; col++) {
 				char c = '#';
-				if(row - WORLD_HEIGHT / 2 == 0 && col - WORLD_WIDTH / 2 == 0)
+				wset_color_set(game_window, ROOM_TYPE_COLOR_SETS[world->rooms[row][col]->room_type]);
+				if(row == map_pos.y && col == map_pos.x) {
+					c = '*';
+					wset_color(game_window, COLOR_MAGENTA, COLOR_BLACK, A_NORMAL);
+				}
+				else if(row == room->y && col == room->x)
+					c = '@';
+				else if(row == WORLD_CENTER_Y && col == WORLD_CENTER_X)
 					c = '0';
 				else if(row - WORLD_HEIGHT / 2 == 0)
 					c = '=';

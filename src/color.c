@@ -24,7 +24,7 @@ static int color_pair_count = 0;
 #endif
 */
 void wset_color(WINDOW *window, int fg, int bg, int attrs) {
-	wattron(window, attrs);
+	wattrset(window, attrs);
 
 	for (int i = 0; i < color_pair_count; i++) {
 		if (fg == color_pairs[i].fg && bg == color_pairs[i].bg) {
@@ -69,11 +69,19 @@ static const struct color_set_t COLOR_SET_YELLOW_BLACK_BOLD = {COLOR_YELLOW, COL
 const struct color_set_t COLOR_SET_BORDER = COLOR_SET_WHITE_BLACK_NORMAL;
 const struct color_set_t COLOR_SET_MENU_TEXT = COLOR_SET_YELLOW_BLACK_BOLD;
 const struct color_set_t COLOR_SET_ENTITIES = COLOR_SET_RED_BLACK_NORMAL;
+const struct color_set_t COLOR_SET_VISITIED_ROOM = COLOR_SET_RED_BLACK_NORMAL;
+const struct color_set_t COLOR_SET_PLAYER = COLOR_SET_YELLOW_BLACK_NORMAL;
 
-const struct color_set_t COLOR_SET_ARROW = COLOR_SET_BLUE_BLACK_NORMAL;
-const struct color_set_t COLOR_SET_FOOD = COLOR_SET_GREEN_BLACK_NORMAL;
-const struct color_set_t COLOR_SET_WINGS = COLOR_SET_MAGENTA_BLACK_NORMAL;
-const struct color_set_t COLOR_SET_NATURAL_REGEN = COLOR_SET_CYAN_BLACK_NORMAL;
-const struct color_set_t COLOR_SET_STALL = COLOR_SET_GREEN_BLACK_NORMAL;
-
+static const struct color_set_t COLOR_SET_ARROW = COLOR_SET_BLUE_BLACK_NORMAL;
+static const struct color_set_t COLOR_SET_FOOD = COLOR_SET_GREEN_BLACK_NORMAL;
+static const struct color_set_t COLOR_SET_WINGS = COLOR_SET_MAGENTA_BLACK_NORMAL;
+static const struct color_set_t COLOR_SET_NATURAL_REGEN = COLOR_SET_CYAN_BLACK_NORMAL;
+static const struct color_set_t COLOR_SET_STALL = COLOR_SET_GREEN_BLACK_NORMAL;
 const struct color_set_t COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT] = {COLOR_SET_BORDER, COLOR_SET_ARROW, COLOR_SET_WINGS, COLOR_SET_FOOD, COLOR_SET_STALL, COLOR_SET_NATURAL_REGEN};
+
+static const struct color_set_t COLOR_SET_ROOM_HOME = COLOR_SET_BLUE_BLACK_NORMAL;
+static const struct color_set_t COLOR_SET_ROOM_DEFAULT = COLOR_SET_WHITE_BLACK_NORMAL;
+static const struct color_set_t COLOR_SET_ROOM_STORE = COLOR_SET_GREEN_BLACK_NORMAL;
+static const struct color_set_t COLOR_SET_ROOM_HELL = COLOR_SET_RED_BLACK_NORMAL;
+static const struct color_set_t COLOR_SET_ROOM_OASIS = COLOR_SET_YELLOW_BLACK_NORMAL;
+const struct color_set_t ROOM_TYPE_COLOR_SETS[ROOM_TYPE_COUNT] = {COLOR_SET_ROOM_HOME, COLOR_SET_ROOM_DEFAULT, COLOR_SET_ROOM_STORE, COLOR_SET_ROOM_HELL, COLOR_SET_ROOM_OASIS};

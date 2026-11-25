@@ -188,8 +188,8 @@ struct room_t *create_new_room(int y, int x)
 	}
 	new_room->y = y;
 	new_room->x = x;
-	new_room->has_been_entered = FALSE;
-	new_room->has_paths = FALSE;
+	new_room->has_been_entered = false;
+	new_room->has_paths = false;
 	memcpy(new_room->floor, floor_layer, sizeof new_room->floor);
 	memcpy(new_room->entities, entities_layer, sizeof new_room->entities);
 	memcpy(new_room->collectibles, collectibles_layer, sizeof new_room->collectibles);
@@ -211,6 +211,17 @@ struct world_t *create_new_world(void)
 			place_room_endpoints(new_world->rooms[y][x], new_world);
 			place_room_paths(new_world->rooms[y][x]);
 			new_world->rooms[y][x]->has_paths = true;
+			if(y == WORLD_CENTER_Y && x == WORLD_CENTER_X) {
+				new_world->rooms[y][x]->room_type = ROOM_HOME;
+			} else if(chance(0.25)) {
+				new_world->rooms[y][x]->room_type = ROOM_DEFAULT;
+			} else if(chance(0.33)) {
+				new_world->rooms[y][x]->room_type = ROOM_STORE;
+			} else if(chance(0.5)) {
+				new_world->rooms[y][x]->room_type = ROOM_HELL;
+			} else {
+				new_world->rooms[y][x]->room_type = ROOM_OASIS;
+			}
 		}
 	}
 	return new_world;

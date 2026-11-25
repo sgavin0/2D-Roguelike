@@ -29,10 +29,12 @@ struct pos_t {
 #define MAX_HEALTH 20
 
 typedef enum {
+	ROOM_HOME,
 	ROOM_DEFAULT,
 	ROOM_STORE,
 	ROOM_HELL,
 	ROOM_OASIS,
+	ROOM_TYPE_COUNT
 } RoomType;
 
 typedef enum {
