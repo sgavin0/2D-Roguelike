@@ -1,0 +1,8 @@
+
+	- Fix the map so that it scrolls when you go off screen
+	- Figure out why the map is visually glitchy
+	- Figure out why extended colors still don't work
+
+	- Implement different room design and different entities for different room types
+	- Make room design more complicated than just randomly placing room types through the world
+	- Add a main menu and ability to save progress

@@ -2,7 +2,6 @@
 #include <ncursesw/ncurses.h>
 #include "const.h"
 
-// void wset_color(WINDOW *win, short fg, short bg);
 float random_float_range(float min, float max);
 int random_int_range(int min, int max);
 bool chance(float chance);
