@@ -54,45 +54,63 @@ static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW 
 
 // TODO:
 //
-// for now let's make the assumption that the room will be less than 40 rooms wide
-// and thus horizontally will entirely fit into the window
 static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	struct room_t *room = player->current_room;
 	struct pos_t map_pos = {room->y, room->x};
 	
-	wset_color_set(game_window, COLOR_SET_BORDER);
-	werase(game_window);
-	box(game_window, 0, 0);
-
 	wset_color_set(bottom_window, COLOR_SET_BORDER);
 	werase(bottom_window);
 	box(bottom_window, 0, 0);
 	wset_color_set(bottom_window, COLOR_SET_MENU_TEXT);
 
 	while(true) {
-		mvwaddch(game_window, ROOM_HEIGHT / 2, ROOM_WIDTH / 2, '@');
-		for(int row = 0; row < ROOM_HEIGHT && row < WORLD_HEIGHT; row++) {
-			for(int col = 0; col < ROOM_WIDTH && col < WORLD_WIDTH; col++) {
+		wset_color_set(game_window, COLOR_SET_BORDER);
+		werase(game_window);
+		box(game_window, 0, 0);
+
+		int map_y_min = 0;
+		int map_x_min = 0;
+		int map_y_max = ROOM_HEIGHT - 1;
+		int map_x_max = ROOM_WIDTH - 1;
+		// if(WORLD_HEIGHT > ROOM_HEIGHT) {
+			if(map_pos.y > map_y_max) {
+				int diff = map_pos.y - map_y_max;
+				map_y_min += diff;
+				map_y_max += diff;
+			}
+		// }
+		// if(WORLD_WIDTH > ROOM_WIDTH) {
+			if(map_pos.x > map_x_max) {
+				int diff = map_pos.x - map_x_max;
+				map_x_min += diff;
+				map_x_max += diff;
+			}
+		// }
+		if(map_y_max > WORLD_Y_MAX)
+			map_y_max = WORLD_Y_MAX;
+		if(map_x_max > WORLD_X_MAX)
+			map_x_max = WORLD_X_MAX;
+		for(int y = map_y_min; y <= map_y_max; y++) {
+			for(int x = map_x_min; x <= map_x_max; x++) {
 				char c = '#';
-				int fg = ROOM_TYPE_FG_COLORS[world->rooms[row][col]->room_type];
+				int fg = ROOM_TYPE_FG_COLORS[world->rooms[y][x]->room_type];
 				int bg = COLOR_BLACK;
-				if(world->rooms[row][col]->has_been_entered)
+				if(world->rooms[y][x]->has_been_entered)
 					bg = COLOR_RED;
 				wset_color(game_window, fg, bg, A_NORMAL);
-				// wset_color_set(game_window, ROOM_TYPE_COLOR_SETS[world->rooms[row][col]->room_type]);
-				if(row == map_pos.y && col == map_pos.x) {
+				if(y == map_pos.y && x == map_pos.x) {
 					c = ' ';
 					wattron(game_window, A_UNDERLINE);
 				}
-				else if(row == room->y && col == room->x)
+				else if(y == room->y && x == room->x)
 					c = '@';
-				else if(row == WORLD_CENTER_Y && col == WORLD_CENTER_X)
+				else if(y == WORLD_CENTER_Y && x == WORLD_CENTER_X)
 					c = '0';
-				else if(row - WORLD_HEIGHT / 2 == 0)
+				else if(y - WORLD_HEIGHT / 2 == 0)
 					c = '=';
-				else if(col - WORLD_WIDTH / 2 == 0)
+				else if(x - WORLD_WIDTH / 2 == 0)
 					c = '|';
-				mvwaddch(game_window, row + 1, col + 1, c);
+				mvwaddch(game_window, y + 1 - map_y_min, x + 1 - map_x_min, c);
 
 			}
 		}

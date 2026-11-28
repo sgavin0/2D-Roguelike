@@ -1,6 +1,6 @@
 
-	- Fix the map so that it scrolls when you go off screen
 	- Figure out why the map is visually glitchy
+	- Improve map scrolling: currently the map cursor binds to the bottom and right edges of the map
 	- Figure out why extended colors still don't work
 
 	- Implement different room design and different entities for different room types

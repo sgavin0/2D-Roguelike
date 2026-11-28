@@ -17,8 +17,8 @@ struct pos_t {
 // world width and world height need to be odd numbers
 // that way there is the starting room in the center, and then you can go the same amount of rooms away in any direction
 // world width and world height also need to be equal to each other. The world is a square.
-#define WORLD_HEIGHT 21
-#define WORLD_WIDTH 21
+#define WORLD_HEIGHT 39
+#define WORLD_WIDTH 39
 #define WORLD_Y_MIN 0
 #define WORLD_Y_MAX (WORLD_HEIGHT - 1)
 #define WORLD_X_MIN 0
