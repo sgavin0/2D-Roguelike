@@ -40,7 +40,7 @@ static void check_player_collision(struct player_t *player) {
 static void check_player_pickup(struct player_t *player) {
 	int collectible = player->current_room->collectibles[player->y][player->x];
 	if(COLLECTIBLE_PICKUPS[collectible] != ITEM_NONE) {
-		player->items[COLLECTIBLE_PICKUPS[collectible]]++;
+		player->items[COLLECTIBLE_PICKUPS[collectible]] += COLLECTIBLE_PICKUP_COUNTS[collectible];
 	}
 	if(COLLECTIBLE_EFFECTS[collectible] != EFFECT_NONE) {
 		player->effect_durations[COLLECTIBLE_EFFECTS[collectible]] += BASE_EFFECT_DURATIONS[COLLECTIBLE_EFFECTS[collectible]];
@@ -205,7 +205,6 @@ void environment_tick(struct player_t *player) {
 
 void player_tick(struct player_t *player, struct world_t *world, InputType input) {
 	struct room_t *room = player->current_room;
-	room->has_been_entered = TRUE;
 
 	int movement_x = 0;
 	int movement_y = 0;
@@ -239,6 +238,7 @@ void player_tick(struct player_t *player, struct world_t *world, InputType input
 			new_x = ROOM_X_MAX - player->x;
 		}
 		if(new_room->floor[new_y][new_x] == PATH || player->effect_durations[FLY] > 0) {
+			room->has_been_entered = TRUE;
 			room->floor[player->y][player->x] = FLOOR_NONE;
 			player->y = new_y;
 			player->x = new_x;

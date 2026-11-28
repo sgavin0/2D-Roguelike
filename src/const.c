@@ -6,6 +6,7 @@ const int ENTITY_TILES[ENTITY_TYPE_COUNT] = {' ', 'C', 'B', 'A', '*', '<', '^', 
 const int COLLECTIBLE_TILES[COLLECTIBLE_TYPE_COUNT] = {' ', '*', 'W', 'R', 'S', 'Y'};
 const char* COLLECTIBLE_NAMES[COLLECTIBLE_TYPE_COUNT] = {"Nothing", "Arrow", "Wings", "Food", "Stall", "Regeneration Pickup"};
 const ItemType COLLECTIBLE_PICKUPS[COLLECTIBLE_TYPE_COUNT] = {ITEM_NONE, ARROW, WINGS, FOOD, STALL, ITEM_NONE};
+const int COLLECTIBLE_PICKUP_COUNTS[COLLECTIBLE_TYPE_COUNT] = {-1, 1, 1, 1, 5, -1};
 const EffectType COLLECTIBLE_EFFECTS[COLLECTIBLE_TYPE_COUNT] = {EFFECT_NONE, EFFECT_NONE, EFFECT_NONE, EFFECT_NONE, NATURAL_REGEN};
 const char* ITEM_NAMES[ITEM_TYPE_COUNT] = {"Map", "Arrow", "Wings", "Food", "Stall"};
 const char* EFFECT_NAMES[EFFECT_TYPE_COUNT] = {"Fly", "Natural Regen (Every 30 moves)"};

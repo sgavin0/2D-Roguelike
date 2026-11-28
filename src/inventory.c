@@ -74,10 +74,15 @@ static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 		for(int row = 0; row < ROOM_HEIGHT && row < WORLD_HEIGHT; row++) {
 			for(int col = 0; col < ROOM_WIDTH && col < WORLD_WIDTH; col++) {
 				char c = '#';
-				wset_color_set(game_window, ROOM_TYPE_COLOR_SETS[world->rooms[row][col]->room_type]);
+				int fg = ROOM_TYPE_FG_COLORS[world->rooms[row][col]->room_type];
+				int bg = COLOR_BLACK;
+				if(world->rooms[row][col]->has_been_entered)
+					bg = COLOR_RED;
+				wset_color(game_window, fg, bg, A_NORMAL);
+				// wset_color_set(game_window, ROOM_TYPE_COLOR_SETS[world->rooms[row][col]->room_type]);
 				if(row == map_pos.y && col == map_pos.x) {
-					c = '*';
-					wset_color(game_window, COLOR_MAGENTA, COLOR_BLACK, A_NORMAL);
+					c = ' ';
+					wattron(game_window, A_UNDERLINE);
 				}
 				else if(row == room->y && col == room->x)
 					c = '@';

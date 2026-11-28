@@ -213,7 +213,7 @@ struct world_t *create_new_world(void)
 			new_world->rooms[y][x]->has_paths = true;
 			if(y == WORLD_CENTER_Y && x == WORLD_CENTER_X) {
 				new_world->rooms[y][x]->room_type = ROOM_HOME;
-			} else if(chance(0.25)) {
+			} else if(chance(0.8)) {
 				new_world->rooms[y][x]->room_type = ROOM_DEFAULT;
 			} else if(chance(0.33)) {
 				new_world->rooms[y][x]->room_type = ROOM_STORE;

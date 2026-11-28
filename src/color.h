@@ -16,12 +16,5 @@ extern const struct color_set_t COLOR_SET_MENU_TEXT;
 extern const struct color_set_t COLOR_SET_ENTITIES;
 extern const struct color_set_t COLOR_SET_VISITED_ROOM;
 
-// extern const struct color_set_t COLOR_SET_ARROW;
-// extern const struct color_set_t COLOR_SET_FOOD;
-// extern const struct color_set_t COLOR_SET_WINGS;
-// extern const struct color_set_t COLOR_SET_NATURAL_REGEN;
-// extern const struct color_set_t COLOR_SET_STALL;
-
-// extern const struct color_set_t *COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT];
 extern const struct color_set_t COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT];
-extern const struct color_set_t ROOM_TYPE_COLOR_SETS[ROOM_TYPE_COUNT];
+extern const int ROOM_TYPE_FG_COLORS[ROOM_TYPE_COUNT];
