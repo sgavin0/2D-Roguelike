@@ -1,6 +1,7 @@
 #include "const.h"
 #include "color.h"
 #include "util.h"
+#include <ncurses.h>
 
 void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window,
 		  struct world_t *world, struct player_t *player) {
@@ -71,7 +72,8 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 		mvwprintw(side_window, 4 + i, 1, "%s: %d    ", ITEM_NAMES[i], player->items[i]);
 	}
 
-	wrefresh(game_window);
-	wrefresh(bottom_window);
-	wrefresh(side_window);
+	wnoutrefresh(game_window);
+	wnoutrefresh(bottom_window);
+	wnoutrefresh(side_window);
+	doupdate();
 }

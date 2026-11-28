@@ -131,6 +131,7 @@ extern const EffectType COLLECTIBLE_EFFECTS[COLLECTIBLE_TYPE_COUNT];
 extern const char* ITEM_NAMES[ITEM_TYPE_COUNT];
 extern const char* EFFECT_NAMES[EFFECT_TYPE_COUNT];
 extern const int BASE_EFFECT_DURATIONS[EFFECT_TYPE_COUNT];
+extern const char* ROOM_TYPE_NAMES[ROOM_TYPE_COUNT];
 
 extern const struct pos_t VECTOR_LEFT;
 extern const struct pos_t VECTOR_UP_LEFT;

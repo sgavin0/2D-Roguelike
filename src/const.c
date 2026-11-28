@@ -11,6 +11,7 @@ const EffectType COLLECTIBLE_EFFECTS[COLLECTIBLE_TYPE_COUNT] = {EFFECT_NONE, EFF
 const char* ITEM_NAMES[ITEM_TYPE_COUNT] = {"Map", "Arrow", "Wings", "Food", "Stall"};
 const char* EFFECT_NAMES[EFFECT_TYPE_COUNT] = {"Fly", "Natural Regen (Every 30 moves)"};
 const int BASE_EFFECT_DURATIONS[EFFECT_TYPE_COUNT] = {15, 10000};
+const char* ROOM_TYPE_NAMES[ROOM_TYPE_COUNT] = {"Home", "Countryside", "Store", "Hell", "Oasis"};
 
 const struct pos_t VECTOR_LEFT = {0, -1};
 const struct pos_t VECTOR_UP_LEFT = {-1, -1};

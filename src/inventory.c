@@ -55,13 +55,10 @@ static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW 
 // TODO:
 //
 static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
+	static const int MAP_BORDER_MARGIN_Y = 3;
+	static const int MAP_BORDER_MARGIN_X = 6;
 	struct room_t *room = player->current_room;
 	struct pos_t map_pos = {room->y, room->x};
-	
-	wset_color_set(bottom_window, COLOR_SET_BORDER);
-	werase(bottom_window);
-	box(bottom_window, 0, 0);
-	wset_color_set(bottom_window, COLOR_SET_MENU_TEXT);
 
 	while(true) {
 		wset_color_set(game_window, COLOR_SET_BORDER);
@@ -72,20 +69,20 @@ static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 		int map_x_min = 0;
 		int map_y_max = ROOM_HEIGHT - 1;
 		int map_x_max = ROOM_WIDTH - 1;
-		// if(WORLD_HEIGHT > ROOM_HEIGHT) {
-			if(map_pos.y > map_y_max) {
-				int diff = map_pos.y - map_y_max;
+		if(WORLD_HEIGHT > ROOM_HEIGHT) {
+			if(map_pos.y > map_y_max - MAP_BORDER_MARGIN_Y) {
+				int diff = map_pos.y - map_y_max + MAP_BORDER_MARGIN_Y;
 				map_y_min += diff;
 				map_y_max += diff;
 			}
-		// }
-		// if(WORLD_WIDTH > ROOM_WIDTH) {
-			if(map_pos.x > map_x_max) {
-				int diff = map_pos.x - map_x_max;
+		}
+		if(WORLD_WIDTH > ROOM_WIDTH) {
+			if(map_pos.x > map_x_max - MAP_BORDER_MARGIN_X) {
+				int diff = map_pos.x - map_x_max + MAP_BORDER_MARGIN_X;
 				map_x_min += diff;
 				map_x_max += diff;
 			}
-		// }
+		}
 		if(map_y_max > WORLD_Y_MAX)
 			map_y_max = WORLD_Y_MAX;
 		if(map_x_max > WORLD_X_MAX)
@@ -114,12 +111,18 @@ static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 
 			}
 		}
-		wrefresh(game_window);
 
-		mvwprintw(bottom_window, 1, 1, "Room pos: (%d, %d)    ", (room->x - WORLD_WIDTH / 2) * 1, (room->y - WORLD_HEIGHT / 2) * -1);
-		mvwprintw(bottom_window, 2, 1, "Map pos: (%d, %d)    ", (map_pos.x - WORLD_WIDTH / 2) * 1, (map_pos.y - WORLD_HEIGHT / 2) * -1);
-		mvwprintw(bottom_window, 3, 1, "Use up and down to scroll map");
-		wrefresh(bottom_window);
+		wset_color_set(bottom_window, COLOR_SET_BORDER);
+		werase(bottom_window);
+		box(bottom_window, 0, 0);
+		wset_color_set(bottom_window, COLOR_SET_MENU_TEXT);
+
+		mvwprintw(bottom_window, 1, 1, "Room pos: (%d, %d)", (room->x - WORLD_WIDTH / 2) * 1, (room->y - WORLD_HEIGHT / 2) * -1);
+		mvwprintw(bottom_window, 2, 1, "Map pos: (%d, %d)", (map_pos.x - WORLD_WIDTH / 2) * 1, (map_pos.y - WORLD_HEIGHT / 2) * -1);
+		mvwprintw(bottom_window, 3, 1, "Room type: %s", ROOM_TYPE_NAMES[world->rooms[map_pos.y][map_pos.x]->room_type]);
+		wnoutrefresh(game_window);
+		wnoutrefresh(bottom_window);
+		doupdate();
 		InputType input = get_input();
 		switch(input) {
 			case INPUT_LEFT:
