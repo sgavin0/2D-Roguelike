@@ -1,3 +1,4 @@
+#include "const.h"
 #include <ncurses.h>
 #define _XOPEN_SOURCE_EXTENDED
 #include <ncursesw/ncurses.h>
@@ -13,18 +14,22 @@ struct color_pair {
 static struct color_pair color_pairs[MAX_COLOR_PAIRS];
 static int color_pair_count = 0;
 
-// TODO: make this work for extended colors
-// (that aren't 0000 0001, 0000 0002 up to 0000 0008, currently those work fine)
-// it seems to be because of NCURSES_EXT_COLORS not being defined
 /*
-#ifdef NCURSES_EXT_COLORS
-    printf("NCURSES_EXT_COLORS is defined (version %d)\n", NCURSES_EXT_COLORS);
-#else
-    printf("NCURSES_EXT_COLORS is NOT defined!\n");
-#endif
-*/
+UPDATE ON EXTENDED COLORS
+I seem to not have understood how they work
+
+There are standard color codes from 0 - 256 and past that, if you want extra colors, you
+must do init_extended_color(custom_color, r, g, b), custom_color being an int, and then you can
+use that int just like any other color defined in NCURSES
+
+0-7: COLOR_BLACK, COLOR_RED, COLOR_GREEN, COLOR_YELLOW, COLOR_BLUE, COLOR_MAGENTA, COLOR_CYAN, COLOR_WHITE
+8-15: High intensity versions of 0-7
+16-231: 6x6x6 RGB Color Cube    16 + 36r + 6g + b
+232-255: Grayscale ramp (232 is near black, 255 is near white)
+ * */
 
 void wset_color(WINDOW *window, int fg, int bg, int attrs) {
+	// reset previous attributes as well, do attrset and not attron
 	wattrset(window, attrs);
 
 	for (int i = 0; i < color_pair_count; i++) {
@@ -69,9 +74,10 @@ static const struct color_set_t COLOR_SET_YELLOW_BLACK_BOLD = {COLOR_YELLOW, COL
 
 const struct color_set_t COLOR_SET_BORDER = COLOR_SET_WHITE_BLACK_NORMAL;
 const struct color_set_t COLOR_SET_MENU_TEXT = COLOR_SET_YELLOW_BLACK_BOLD;
-const struct color_set_t COLOR_SET_ENTITIES = COLOR_SET_RED_BLACK_NORMAL;
 const struct color_set_t COLOR_SET_VISITIED_ROOM = COLOR_SET_RED_BLACK_NORMAL;
 const struct color_set_t COLOR_SET_PLAYER = COLOR_SET_YELLOW_BLACK_NORMAL;
+
+const int ENTITY_FG_COLORS[ENTITY_TYPE_COUNT] = {-1, COLOR_RED, COLOR_RED, COLOR_RED, get_6x6_color(1, 0, 1), COLOR_RED, COLOR_RED, COLOR_RED, COLOR_RED, COLOR_RED};
 
 static const struct color_set_t COLOR_SET_ARROW = COLOR_SET_BLUE_BLACK_NORMAL;
 static const struct color_set_t COLOR_SET_FOOD = COLOR_SET_GREEN_BLACK_NORMAL;

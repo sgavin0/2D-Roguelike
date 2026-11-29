@@ -31,10 +31,10 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 		}
 	}
 
-	wset_color_set(game_window, COLOR_SET_ENTITIES);
 	for(int row = 0; row < ROOM_HEIGHT; row++) {
 		for(int col = 0; col < ROOM_WIDTH; col++) {
 			if(room->entities[row][col] != ENTITY_NONE) {
+				wset_color(game_window, ENTITY_FG_COLORS[room->entities[row][col]], COLOR_BLACK, A_NORMAL);
 				mvwaddch(game_window, row + 1, col + 1, ENTITY_TILES[room->entities[row][col]]);
 			}
 		}
