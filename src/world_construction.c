@@ -70,7 +70,7 @@ static void place_room_endpoints(struct room_t *room, struct world_t *world) {
 		if(!pos_in_world(room->y + border_vector.y, room->x + border_vector.x)) {
 			continue;
 		}
-		if(world->rooms[room->y + border_vector.y][room->x + border_vector.x]->has_paths) {
+		if(world->rooms[room->y + border_vector.y][room->x + border_vector.x]->has_endpoints) {
 			// copy the endpoints from that adjacent room, so that endpoints connect between rooms
 			if(border_vector.y == 0) {
 				if(border_vector.x == -1) {
@@ -267,7 +267,16 @@ struct world_t *create_new_world(void)
 			} else {
 				new_world->rooms[y][x]->room_type = ROOM_OASIS;
 			}
+			// Place all the endpoints first
+			// That way if somebody else puts paths on the edge, they
+			// won't be treated as endpoints in the next iteration
 			place_room_endpoints(new_world->rooms[y][x], new_world);
+			new_world->rooms[y][x]->has_endpoints = true;
+		}
+	}
+	for(int y = 0; y < WORLD_HEIGHT; y++) {
+		for(int x = 0; x < WORLD_WIDTH; x++) {
+			;
 			place_room_paths(new_world->rooms[y][x]);
 			new_world->rooms[y][x]->has_paths = true;
 		}

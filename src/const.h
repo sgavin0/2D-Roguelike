@@ -104,6 +104,7 @@ struct room_t {
 	int y;
 	int has_been_entered;
 	int has_paths;
+	int has_endpoints;
 	char floor[ROOM_HEIGHT][ROOM_WIDTH];
 	char entities[ROOM_HEIGHT][ROOM_WIDTH];
 	char collectibles[ROOM_HEIGHT][ROOM_WIDTH];

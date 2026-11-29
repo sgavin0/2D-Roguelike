@@ -254,6 +254,10 @@ void player_tick(struct player_t *player, struct world_t *world, InputType input
 			new_x = ROOM_X_MAX - player->x;
 		}
 		if(new_room->floor[new_y][new_x] == PATH || player->effect_durations[FLY] > 0) {
+			if(new_room->floor[new_y][new_x] == PATH)
+				printw("PATH ");
+			if(player->effect_durations[FLY] > 0)
+				printw("FLY ");
 			room->has_been_entered = TRUE;
 			if(FALLING_FLOOR[room->room_type])
 				room->floor[player->y][player->x] = FLOOR_NONE;
