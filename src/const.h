@@ -50,6 +50,7 @@ typedef enum {
 	AGILE, // can walk diagonally
 	DEMON, // does 4 damage
 	TURRET, // shoots an arrow every move in one of the four cardinal directions, rotating clockwise
+	MOVING_TURRET,
 	ARROW_LEFT,
 	ARROW_UP,
 	ARROW_RIGHT,

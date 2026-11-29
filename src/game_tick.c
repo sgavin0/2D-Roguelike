@@ -35,6 +35,8 @@ static void check_player_collision(struct player_t *player) {
 			player->health -= 4;
 		case TURRET:
 			player->items[ARROW] += 2;
+		case MOVING_TURRET:
+			player->items[ARROW] += 1;
 		default:
 			break;
 	}
@@ -187,9 +189,33 @@ static void update_mobs(struct player_t *player) {
 				continue;
 			}
 		}
+
 		if(current_distance != min_distance) {
 			room->entities[entity_pos.y][entity_pos.x] = ENTITY_NONE;
 			room->entities[best_move.y][best_move.x] = entity_type;
+			entity_pos.y = best_move.y;
+			entity_pos.x = best_move.x;
+		}
+
+		if(entity_type == MOVING_TURRET) {
+			struct pos_t arrow_pos;
+			EntityType entity_type = ENTITY_NONE;
+			if((player->moves + 3) % 4 == 0) {
+				arrow_pos = add_pos(entity_pos, VECTOR_LEFT);
+				entity_type = ARROW_LEFT;
+			} else if((player->moves + 2) % 4 == 0) {
+				arrow_pos = add_pos(entity_pos, VECTOR_UP);
+				entity_type = ARROW_UP;
+			} else if((player->moves + 1) % 4 == 0) {
+				arrow_pos = add_pos(entity_pos, VECTOR_RIGHT);
+				entity_type = ARROW_RIGHT;
+			} else if((player->moves + 0) % 4 == 0) {
+				arrow_pos = add_pos(entity_pos, VECTOR_DOWN);
+				entity_type = ARROW_DOWN;
+			}
+			if(pos_in_room(arrow_pos.y, arrow_pos.x)) {
+				room->entities[arrow_pos.y][arrow_pos.x] = entity_type;
+			}
 		}
 	}
 }

@@ -144,7 +144,7 @@ void place_room_entities(struct room_t *room, struct player_t *player) {
 	int entity_count = 10;
 	switch(room->room_type) {
 		case ROOM_HELL:
-			entity_count *= 3; // lol
+			entity_count *= 3;
 			// break;
 		default:
 			for(int i = 0; i < entity_count; i++) {
@@ -164,8 +164,12 @@ void place_room_entities(struct room_t *room, struct player_t *player) {
 					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = AGILE;
 				else if(chance(0.5))
 					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = BRUTE;
-				else
-					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = TURRET;
+				else {
+					if(chance(0.5))
+						room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = TURRET;
+					else
+						room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = MOVING_TURRET;
+				}
 			}
 		break;
 	}
