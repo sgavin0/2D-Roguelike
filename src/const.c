@@ -2,7 +2,7 @@
 #include "const.h"
 
 const int FLOOR_TILES[FLOOR_TYPE_COUNT] = {' ', '#'};
-const int ENTITY_TILES[ENTITY_TYPE_COUNT] = {' ', 'C', 'B', 'A', '*', '<', '^', '>', 'v'};
+const int ENTITY_TILES[ENTITY_TYPE_COUNT] = {' ', 'C', 'B', 'A', 'D', '*', '<', '^', '>', 'v'};
 const int COLLECTIBLE_TILES[COLLECTIBLE_TYPE_COUNT] = {' ', '*', 'W', 'R', 'S', 'Y'};
 const char* COLLECTIBLE_NAMES[COLLECTIBLE_TYPE_COUNT] = {"Nothing", "Arrow", "Wings", "Food", "Stall", "Regeneration Pickup"};
 const ItemType COLLECTIBLE_PICKUPS[COLLECTIBLE_TYPE_COUNT] = {ITEM_NONE, ARROW, WINGS, FOOD, STALL, ITEM_NONE};

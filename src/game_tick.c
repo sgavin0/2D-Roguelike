@@ -31,6 +31,10 @@ static void check_player_collision(struct player_t *player) {
 		case BRUTE:
 			player->health -= 2;
 			break;
+		case DEMON:
+			player->health -= 4;
+		case TURRET:
+			player->items[ARROW] += 2;
 		default:
 			break;
 	}

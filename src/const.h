@@ -48,6 +48,7 @@ typedef enum {
 	CREATURE,
 	BRUTE, // does 2 damage, but will occasionally walk off into the void
 	AGILE, // can walk diagonally
+	DEMON, // does 4 damage
 	TURRET, // shoots an arrow every move in one of the four cardinal directions, rotating clockwise
 	ARROW_LEFT,
 	ARROW_UP,

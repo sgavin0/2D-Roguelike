@@ -134,35 +134,41 @@ static void place_room_paths(struct room_t *room) {
 
 	place_square(room->floor, 5, 5, ROOM_HEIGHT - 10, ROOM_WIDTH - 10);
 	place_square(room->floor, 8, 8, ROOM_HEIGHT - 16, ROOM_WIDTH - 16);
-	// place_square(room->floor, 9, 9, ROOM_HEIGHT - 18, ROOM_WIDTH - 18);
 	place_random_paths(room->floor, 125, 175);
-	// place_square(room->floor, 3, 3, ROOM_HEIGHT - 6, ROOM_WIDTH - 6);
 }
 
 // why do we need to pass the player?
 // because we don't want to place entities to close to the player
 // We don't want the player to enter the room and get immediately swarmed 
 void place_room_entities(struct room_t *room, struct player_t *player) {
-	const int entity_count = 10;
-
-	for(int i = 0; i < entity_count; i++) {
-		struct pos_t candidate_mob_pos = {random_int_range(ROOM_Y_MIN, ROOM_Y_MAX), random_int_range(ROOM_X_MIN, ROOM_X_MAX)};
-		while(room->floor[candidate_mob_pos.y][candidate_mob_pos.x] == FLOOR_NONE
-						|| room->entities[candidate_mob_pos.y][candidate_mob_pos.x] != ENTITY_NONE
-						|| distance(candidate_mob_pos.y, candidate_mob_pos.x, player->y, player->x) < 4
-		) {
-			candidate_mob_pos.y = random_int_range(ROOM_Y_MIN, ROOM_Y_MAX);
-			candidate_mob_pos.x = random_int_range(ROOM_X_MIN, ROOM_X_MAX);
-		}
-		room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = CREATURE;
-		if(chance(0.33))
-			room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = CREATURE;
-		else if(chance(0.5))
-			room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = AGILE;
-		else
-			room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = BRUTE;
+	int entity_count = 10;
+	switch(room->room_type) {
+		case ROOM_HELL:
+			entity_count *= 3; // lol
+			// break;
+		default:
+			for(int i = 0; i < entity_count; i++) {
+				struct pos_t candidate_mob_pos = {random_int_range(ROOM_Y_MIN, ROOM_Y_MAX), random_int_range(ROOM_X_MIN, ROOM_X_MAX)};
+				while(room->floor[candidate_mob_pos.y][candidate_mob_pos.x] == FLOOR_NONE
+								|| room->entities[candidate_mob_pos.y][candidate_mob_pos.x] != ENTITY_NONE
+								|| distance(candidate_mob_pos.y, candidate_mob_pos.x, player->y, player->x) < 4
+				) {
+					candidate_mob_pos.y = random_int_range(ROOM_Y_MIN, ROOM_Y_MAX);
+					candidate_mob_pos.x = random_int_range(ROOM_X_MIN, ROOM_X_MAX);
+				}
+				if(chance(0.05))
+					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = DEMON;
+				else if(chance(0.25))
+					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = CREATURE;
+				else if(chance(0.33))
+					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = AGILE;
+				else if(chance(0.5))
+					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = BRUTE;
+				else
+					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = TURRET;
+			}
+		break;
 	}
-		room->entities[ROOM_Y_MAX / 2][ROOM_X_MAX / 2] = TURRET;
 }
 
 void place_room_collectibles(struct room_t *room, struct player_t *player) {
