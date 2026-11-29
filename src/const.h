@@ -1,5 +1,6 @@
 #pragma once
 #include <ncurses.h>
+#include "color.h"
 
 struct pos_t {
 	int y;
@@ -147,4 +148,10 @@ extern const struct pos_t VECTOR_DOWN;
 extern const struct pos_t VECTOR_DOWN_LEFT;
 extern const struct pos_t VECTOR_ZERO;
 
-
+extern const struct color_set_t COLOR_SET_BORDER;
+extern const struct color_set_t COLOR_SET_MENU_TEXT;
+extern const struct color_set_t COLOR_SET_VISITED_ROOM;
+//
+extern const struct color_set_t COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT];
+extern const int ROOM_TYPE_FG_COLORS[ROOM_TYPE_COUNT];
+extern const int ENTITY_FG_COLORS[ENTITY_TYPE_COUNT];

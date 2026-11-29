@@ -5,10 +5,6 @@
 #include "color.h"
 #define MAX_COLOR_PAIRS 1000
 
-struct color_pair {
-	int fg;
-	int bg;
-};
 
 static struct color_pair color_pairs[MAX_COLOR_PAIRS];
 static int color_pair_count = 0;
@@ -54,35 +50,3 @@ void wset_color(WINDOW *window, int fg, int bg, int attrs) {
 void wset_color_set(WINDOW *window, struct color_set_t color_set) {
 	wset_color(window, color_set.fg, color_set.bg, color_set.attrs);
 }
-
-static const struct color_set_t COLOR_SET_WHITE_BLACK_NORMAL = {COLOR_WHITE, COLOR_BLACK, A_NORMAL};
-static const struct color_set_t COLOR_SET_GREEN_BLACK_NORMAL = {COLOR_GREEN, COLOR_BLACK, A_NORMAL};
-static const struct color_set_t COLOR_SET_BLUE_BLACK_NORMAL = {COLOR_BLUE, COLOR_BLACK, A_NORMAL};
-static const struct color_set_t COLOR_SET_MAGENTA_BLACK_NORMAL = {COLOR_MAGENTA, COLOR_BLACK, A_NORMAL};
-static const struct color_set_t COLOR_SET_CYAN_BLACK_NORMAL = {COLOR_CYAN, COLOR_BLACK, A_NORMAL};
-static const struct color_set_t COLOR_SET_RED_BLACK_NORMAL = {COLOR_RED, COLOR_BLACK, A_NORMAL};
-static const struct color_set_t COLOR_SET_YELLOW_BLACK_NORMAL = {COLOR_YELLOW, COLOR_BLACK, A_NORMAL};
-
-static const struct color_set_t COLOR_SET_WHITE_BLACK_BOLD = {COLOR_WHITE, COLOR_BLACK, A_BOLD};
-static const struct color_set_t COLOR_SET_GREEN_BLACK_BOLD = {COLOR_GREEN, COLOR_BLACK, A_BOLD};
-static const struct color_set_t COLOR_SET_BLUE_BLACK_BOLD = {COLOR_BLUE, COLOR_BLACK, A_BOLD};
-static const struct color_set_t COLOR_SET_MAGENTA_BLACK_BOLD = {COLOR_MAGENTA, COLOR_BLACK, A_BOLD};
-static const struct color_set_t COLOR_SET_CYAN_BLACK_BOLD = {COLOR_CYAN, COLOR_BLACK, A_BOLD};
-static const struct color_set_t COLOR_SET_RED_BLACK_BOLD = {COLOR_RED, COLOR_BLACK, A_BOLD};
-static const struct color_set_t COLOR_SET_YELLOW_BLACK_BOLD = {COLOR_YELLOW, COLOR_BLACK, A_BOLD};
-
-const struct color_set_t COLOR_SET_BORDER = COLOR_SET_WHITE_BLACK_NORMAL;
-const struct color_set_t COLOR_SET_MENU_TEXT = COLOR_SET_YELLOW_BLACK_BOLD;
-const struct color_set_t COLOR_SET_VISITIED_ROOM = COLOR_SET_RED_BLACK_NORMAL;
-const struct color_set_t COLOR_SET_PLAYER = COLOR_SET_YELLOW_BLACK_NORMAL;
-
-const int ENTITY_FG_COLORS[ENTITY_TYPE_COUNT] = {-1, COLOR_RED, COLOR_RED, COLOR_RED, GET_6x6_COLOR(1, 0, 1), COLOR_RED, COLOR_BRIGHT_RED, COLOR_RED, COLOR_RED, COLOR_RED, COLOR_RED};
-
-static const struct color_set_t COLOR_SET_ARROW = COLOR_SET_BLUE_BLACK_NORMAL;
-static const struct color_set_t COLOR_SET_FOOD = COLOR_SET_GREEN_BLACK_NORMAL;
-static const struct color_set_t COLOR_SET_WINGS = COLOR_SET_MAGENTA_BLACK_NORMAL;
-static const struct color_set_t COLOR_SET_NATURAL_REGEN = COLOR_SET_CYAN_BLACK_NORMAL;
-static const struct color_set_t COLOR_SET_STALL = COLOR_SET_GREEN_BLACK_NORMAL;
-const struct color_set_t COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT] = {COLOR_SET_BORDER, COLOR_SET_ARROW, COLOR_SET_WINGS, COLOR_SET_FOOD, COLOR_SET_STALL, COLOR_SET_NATURAL_REGEN};
-
-const int ROOM_TYPE_FG_COLORS[ROOM_TYPE_COUNT] = {COLOR_BLUE, COLOR_BLUE, COLOR_WHITE, COLOR_GREEN, COLOR_RED, COLOR_YELLOW};
