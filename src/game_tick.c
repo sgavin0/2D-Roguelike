@@ -254,7 +254,8 @@ void player_tick(struct player_t *player, struct world_t *world, InputType input
 		if(room->floor[player->y + movement_y][player->x + movement_x] != PATH && player->effect_durations[FLY] == 0) {
 			return;
 		}
-		room->floor[player->y][player->x] = FLOOR_NONE;
+		if(FALLING_FLOOR[room->room_type])
+			room->floor[player->y][player->x] = FLOOR_NONE;
 		player->y += movement_y;
 		player->x += movement_x;
 	}
@@ -269,7 +270,8 @@ void player_tick(struct player_t *player, struct world_t *world, InputType input
 		}
 		if(new_room->floor[new_y][new_x] == PATH || player->effect_durations[FLY] > 0) {
 			room->has_been_entered = TRUE;
-			room->floor[player->y][player->x] = FLOOR_NONE;
+			if(FALLING_FLOOR[room->room_type])
+				room->floor[player->y][player->x] = FLOOR_NONE;
 			player->y = new_y;
 			player->x = new_x;
 			if(!new_room->has_been_entered) {

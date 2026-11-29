@@ -25,11 +25,12 @@ struct pos_t {
 #define WORLD_X_MAX (WORLD_WIDTH - 1)
 #define WORLD_CENTER_Y (WORLD_HEIGHT / 2)
 #define WORLD_CENTER_X (WORLD_WIDTH / 2)
-
+extern const struct pos_t WORLD_CENTER;
 #define MAX_HEALTH 20
 
 typedef enum {
 	ROOM_HOME,
+	ROOM_HOME_BORDER,
 	ROOM_DEFAULT,
 	ROOM_STORE,
 	ROOM_HELL,
@@ -134,6 +135,7 @@ extern const char* ITEM_NAMES[ITEM_TYPE_COUNT];
 extern const char* EFFECT_NAMES[EFFECT_TYPE_COUNT];
 extern const int BASE_EFFECT_DURATIONS[EFFECT_TYPE_COUNT];
 extern const char* ROOM_TYPE_NAMES[ROOM_TYPE_COUNT];
+extern const bool FALLING_FLOOR[ROOM_TYPE_COUNT];
 
 extern const struct pos_t VECTOR_LEFT;
 extern const struct pos_t VECTOR_UP_LEFT;
@@ -144,4 +146,5 @@ extern const struct pos_t VECTOR_DOWN_RIGHT;
 extern const struct pos_t VECTOR_DOWN;
 extern const struct pos_t VECTOR_DOWN_LEFT;
 extern const struct pos_t VECTOR_ZERO;
+
 

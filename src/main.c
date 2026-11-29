@@ -34,6 +34,10 @@ struct player_t *create_new_player(struct world_t *world) {
 	new_player->moves = 1;
 	new_player->current_room = world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X];
 	new_player->items[MAP] = 1;
+	new_player->items[ARROW] = 1000;
+	new_player->items[FOOD] = 1000;
+	new_player->items[WINGS] = 1000;
+	new_player->items[STALL] = 1000;
 	return new_player;
 }
 

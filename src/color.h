@@ -27,5 +27,5 @@ extern const int ENTITY_FG_COLORS[ENTITY_TYPE_COUNT];
 #define COLOR_BRIGHT_MAGENTA 13
 #define COLOR_BRIGHT_CYAN 14
 #define COLOR_BRIGHT_WHITE 15
-#define get_6x6_color(r, g, b) 16 + 36 * r + 6 * g + b
+#define GET_6x6_COLOR(r, g, b) 16 + 36 * r + 6 * g + b
 

@@ -47,3 +47,11 @@ int pos_is_world_corner(int y, int x) {
 		|| (y == WORLD_Y_MAX && x == WORLD_X_MIN);
 }
 
+bool pos_equal(struct pos_t pos1, struct pos_t pos2) {
+	return pos1.y == pos2.y && pos1.x == pos2.x;
+}
+
+static const double TOLERANCE = 0.1;
+bool approx_equal(double d1, double d2) {
+	return fabs(d1 - d2) <= TOLERANCE;
+}
