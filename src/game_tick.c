@@ -21,25 +21,10 @@ static EntityType get_entity(int i, struct room_t *room, struct pos_t *out_pos) 
 }
 
 static void check_player_collision(struct player_t *player) {
-	switch (player->current_room->entities[player->y][player->x]) {
-		case ENTITY_NONE:
-			break;
-		case CREATURE: case AGILE:
-		case ARROW_LEFT: case ARROW_UP: case ARROW_RIGHT: case ARROW_DOWN:
-			player->health -= 1;
-			break;
-		case BRUTE:
-			player->health -= 2;
-			break;
-		case DEMON:
-			player->health -= 4;
-		case TURRET:
-			player->items[ARROW] += 2;
-		case MOVING_TURRET:
-			player->items[ARROW] += 1;
-		default:
-			break;
-	}
+	EntityType entity = player->current_room->entities[player->y][player->x];
+	player->health -= ENTITY_COLLISION_DAMAGE[entity];
+	if(ENTITY_COLLISION_PICKUPS[entity] != ITEM_NONE)
+		player->items[ENTITY_COLLISION_PICKUPS[entity]] += ENTITY_COLLISION_PICKUP_COUNTS[entity];
 	player->current_room->entities[player->y][player->x] = ENTITY_NONE;
 }
 

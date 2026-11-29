@@ -126,17 +126,27 @@ struct player_t {
 };
 
 extern const int FLOOR_TILES[FLOOR_TYPE_COUNT];
-extern const int ENTITY_TILES[ENTITY_TYPE_COUNT];
+
 extern const int COLLECTIBLE_TILES[COLLECTIBLE_TYPE_COUNT];
 extern const char* COLLECTIBLE_NAMES[COLLECTIBLE_TYPE_COUNT];
 extern const ItemType COLLECTIBLE_PICKUPS[COLLECTIBLE_TYPE_COUNT];
 extern const int COLLECTIBLE_PICKUP_COUNTS[COLLECTIBLE_TYPE_COUNT];
 extern const EffectType COLLECTIBLE_EFFECTS[COLLECTIBLE_TYPE_COUNT];
+extern const struct color_set_t COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT];
+
 extern const char* ITEM_NAMES[ITEM_TYPE_COUNT];
+
 extern const char* EFFECT_NAMES[EFFECT_TYPE_COUNT];
 extern const int BASE_EFFECT_DURATIONS[EFFECT_TYPE_COUNT];
+extern const int ENTITY_TILES[ENTITY_TYPE_COUNT];
+extern const int ENTITY_COLLISION_DAMAGE[ENTITY_TYPE_COUNT];
+extern const int ENTITY_COLLISION_PICKUPS[ENTITY_TYPE_COUNT];
+extern const int ENTITY_COLLISION_PICKUP_COUNTS[ENTITY_TYPE_COUNT];
+extern const int ENTITY_FG_COLORS[ENTITY_TYPE_COUNT];
+
 extern const char* ROOM_TYPE_NAMES[ROOM_TYPE_COUNT];
 extern const bool FALLING_FLOOR[ROOM_TYPE_COUNT];
+extern const int ROOM_TYPE_FG_COLORS[ROOM_TYPE_COUNT];
 
 extern const struct pos_t VECTOR_LEFT;
 extern const struct pos_t VECTOR_UP_LEFT;
@@ -151,7 +161,4 @@ extern const struct pos_t VECTOR_ZERO;
 extern const struct color_set_t COLOR_SET_BORDER;
 extern const struct color_set_t COLOR_SET_MENU_TEXT;
 extern const struct color_set_t COLOR_SET_VISITED_ROOM;
-//
-extern const struct color_set_t COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT];
-extern const int ROOM_TYPE_FG_COLORS[ROOM_TYPE_COUNT];
-extern const int ENTITY_FG_COLORS[ENTITY_TYPE_COUNT];
+
