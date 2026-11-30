@@ -36,7 +36,7 @@ const struct color_set_t COLOR_SET_VISITIED_ROOM = COLOR_SET_RED_BLACK_NORMAL;
 const struct color_set_t COLOR_SET_PLAYER = COLOR_SET_YELLOW_BLACK_NORMAL;
 
 const int FLOOR_TILES[FLOOR_TYPE_COUNT] = {
-	[FLOOR_NONE] = ' ', 
+	[FLOOR_NONE] = ' ',
 	[PATH] = '#'
 };
 const int ENTITY_TILES[ENTITY_TYPE_COUNT] = {
@@ -176,7 +176,7 @@ const int BASE_EFFECT_DURATIONS[EFFECT_TYPE_COUNT] = {
 #ifdef DEBUG
 	[FLY] = 15000,
 #else
-	[FLY] = 15000,
+	[FLY] = 15,
 #endif
 	[NATURAL_REGEN] = 10000
 };

@@ -1,6 +1,5 @@
 #include "const.h"
 #include <stdlib.h>
-#include <string.h>
 #include "util.h"
 
 static void copy_row(char layer_1[ROOM_HEIGHT][ROOM_WIDTH], int row_1, char layer_2[ROOM_HEIGHT][ROOM_WIDTH], int row_2) {
@@ -177,58 +176,90 @@ static void place_room_paths(struct room_t *room) {
 	}
 }
 
+void place_random_entities(int entity_count, const double entity_weights[ENTITY_TYPE_COUNT], struct room_t *room, struct player_t *player) {
+	const int MIN_PLAYER_DISTANCE = 4;
+	for(int i = 0; i < entity_count; i++) {
+		struct pos_t candidate_mob_pos = {random_int_range(ROOM_Y_MIN, ROOM_Y_MAX), random_int_range(ROOM_X_MIN, ROOM_X_MAX)};
+		while(room->floor[candidate_mob_pos.y][candidate_mob_pos.x] == FLOOR_NONE
+						|| room->entities[candidate_mob_pos.y][candidate_mob_pos.x] != ENTITY_NONE
+						|| distance(candidate_mob_pos.y, candidate_mob_pos.x, player->y, player->x) < MIN_PLAYER_DISTANCE)
+		{
+			candidate_mob_pos.y = random_int_range(ROOM_Y_MIN, ROOM_Y_MAX);
+			candidate_mob_pos.x = random_int_range(ROOM_X_MIN, ROOM_X_MAX);
+		}
+		room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = run_probability_distribution(entity_weights, ENTITY_TYPE_COUNT);
+	}
+}
+
+void place_random_collectibles(int collectible_count, const double collectible_weights[COLLECTIBLE_TYPE_COUNT], struct room_t *room, struct player_t *player) {
+	const int MIN_PLAYER_DISTANCE = 5;
+	for(int i = 0; i < collectible_count; i++) {
+		struct pos_t candidate_collectible_pos = {random_int_range(ROOM_Y_MIN, ROOM_Y_MAX), random_int_range(ROOM_X_MIN, ROOM_X_MAX)};
+		while(room->floor[candidate_collectible_pos.y][candidate_collectible_pos.x] == FLOOR_NONE
+						|| room->collectibles[candidate_collectible_pos.y][candidate_collectible_pos.x] != COLLECTIBLE_NONE
+						|| distance(candidate_collectible_pos.y, candidate_collectible_pos.x, player->y, player->x) < MIN_PLAYER_DISTANCE)
+		{
+			candidate_collectible_pos.y = random_int_range(ROOM_Y_MIN, ROOM_Y_MAX);
+			candidate_collectible_pos.x = random_int_range(ROOM_X_MIN, ROOM_X_MAX);
+		}
+		room->collectibles[candidate_collectible_pos.y][candidate_collectible_pos.x] = run_probability_distribution(collectible_weights, COLLECTIBLE_TYPE_COUNT);
+	}
+}
+
 // why do we need to pass the player?
 // because we don't want to place entities to close to the player
 // We don't want the player to enter the room and get immediately swarmed 
 void place_room_entities(struct room_t *room, struct player_t *player) {
 	int entity_count = 10;
-	double entity_weights[ENTITY_TYPE_COUNT] = {0};
-	entity_weights[CREATURE] = 1;
-	entity_weights[AGILE] = 1;
-	entity_weights[BRUTE] = 1;
-	entity_weights[DEMON] = 0.1;
-	entity_weights[TURRET] = entity_weights[MOVING_TURRET] = 0.1;
+	double entity_weights[ENTITY_TYPE_COUNT] = {
+		[CREATURE] = 1,
+		[AGILE] = 1,
+		[BRUTE] = 1,
+		[TURRET] = 0.1,
+		[MOVING_TURRET] = 0.1,
+	};
 	switch(room->room_type) {
 		case ROOM_HOME: case ROOM_OASIS: case ROOM_HOME_BORDER:
 			break;
 		case ROOM_HELL:
 			entity_count *= 3;
-			// break;
+			place_random_entities(entity_count, entity_weights, room, player);
+			break;
 		default:
-			for(int i = 0; i < entity_count; i++) {
-				struct pos_t candidate_mob_pos = {random_int_range(ROOM_Y_MIN, ROOM_Y_MAX), random_int_range(ROOM_X_MIN, ROOM_X_MAX)};
-				while(room->floor[candidate_mob_pos.y][candidate_mob_pos.x] == FLOOR_NONE
-								|| room->entities[candidate_mob_pos.y][candidate_mob_pos.x] != ENTITY_NONE
-								|| distance(candidate_mob_pos.y, candidate_mob_pos.x, player->y, player->x) < 4
-				) {
-					candidate_mob_pos.y = random_int_range(ROOM_Y_MIN, ROOM_Y_MAX);
-					candidate_mob_pos.x = random_int_range(ROOM_X_MIN, ROOM_X_MAX);
-				}
-				room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = run_probability_distribution(entity_weights, ENTITY_TYPE_COUNT);
-			}
+			place_random_entities(entity_count, entity_weights, room, player);
 			break;
 	}
 }
 
 void place_room_collectibles(struct room_t *room, struct player_t *player) {
-	room->collectibles[2][2] = ARROW_PICKUP;
-	room->collectibles[2][10] = WINGS_PICKUP;
-	room->collectibles[2][15] = FOOD_PICKUP;
-	room->collectibles[2][20] = NATURAL_REGEN_PICKUP;
-	room->collectibles[2][25] = STALL_PICKUP;
+	int collectible_count = 3;
+	double collectible_weights[COLLECTIBLE_TYPE_COUNT] = {
+		[ARROW_PICKUP] = 1,
+		[WINGS_PICKUP] = 1,
+		[FOOD_PICKUP] = 1,
+		[NATURAL_REGEN_PICKUP] = 1,
+		[STALL_PICKUP] = 1,
+	};
+	switch(room->room_type) {
+		case ROOM_HOME:
+			break;
+		case ROOM_HOME_BORDER: case ROOM_OASIS:
+			collectible_weights[NATURAL_REGEN_PICKUP] = 0;
+			place_random_collectibles(collectible_count, collectible_weights, room, player);
+			break;
+		default:
+			place_random_collectibles(collectible_count, collectible_weights, room, player);
+	}
 }
 
 struct room_t *create_new_room(int y, int x)
 {
 	struct room_t *new_room = calloc(1, sizeof(struct room_t));
-	char floor_layer[ROOM_HEIGHT][ROOM_WIDTH];
-	char entities_layer[ROOM_HEIGHT][ROOM_WIDTH];
-	char collectibles_layer[ROOM_HEIGHT][ROOM_WIDTH];
 	for(int row = 0; row < ROOM_HEIGHT; row++) {
 		for(int col = 0; col < ROOM_WIDTH; col++) {
-			floor_layer[row][col] = FLOOR_NONE;
-			entities_layer[row][col] = ENTITY_NONE;
-			collectibles_layer[row][col] = COLLECTIBLE_NONE;
+			new_room->floor[row][col] = FLOOR_NONE;
+			new_room->entities[row][col] = ENTITY_NONE;
+			new_room->collectibles[row][col] = COLLECTIBLE_NONE;
 		}
 	}
 	new_room->y = y;
@@ -236,9 +267,6 @@ struct room_t *create_new_room(int y, int x)
 	new_room->has_been_entered = false;
 	new_room->has_paths = false;
 	new_room->room_type = ROOM_NONE;
-	memcpy(new_room->floor, floor_layer, sizeof new_room->floor);
-	memcpy(new_room->entities, entities_layer, sizeof new_room->entities);
-	memcpy(new_room->collectibles, collectibles_layer, sizeof new_room->collectibles);
 
 	return new_room;
 }

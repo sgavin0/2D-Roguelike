@@ -5,7 +5,6 @@
 #include "gui.h"
 #include "game_tick.h"
 #include <ncurses.h>
-#include <ncursesw/ncurses.h>
 
 static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	display_game(game_window, bottom_window, side_window, world, player);

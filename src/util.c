@@ -66,11 +66,13 @@ int run_probability_distribution(const double* weights, int length) {
 	for(int i = 0; i < length; i++) {
 		normalized_weights[i] = weights[i] / sum;
 	}
+	#ifdef DEBUG
 	double new_sum = 0;
 	for(int i = 0; i < length; i++) {
 		new_sum += normalized_weights[i];
 	}
 	assert(approx_equal(new_sum, 1.0));
+	#endif
 
 	double weight_left = 1;
 	for(int i = 0; i < length; i++) {

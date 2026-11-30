@@ -1,7 +1,6 @@
 
 	- Figure out why the map is visually glitchy
-	- Improve map scrolling: currently the map cursor binds to the bottom and right edges of the map
-	- Figure out why extended colors still don't work
+	- Not that important: Improve map scrolling: currently the map cursor binds to the bottom and right edges of the map
 
 	- Implement different room design and different entities for different room types
 	- Make room design more complicated than just randomly placing room types through the world
