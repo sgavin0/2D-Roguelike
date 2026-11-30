@@ -27,17 +27,23 @@ WINDOW *create_new_win(int height, int width, int starty, int startx)
 struct player_t *create_new_player(struct world_t *world) {
 	struct player_t *new_player = calloc(1, sizeof(struct player_t));
 	new_player->health = MAX_HEALTH;
-	// new_player->y = ROOM_HEIGHT / 3;
-	// new_player->x = ROOM_WIDTH / 3;
+#ifdef DEBUG
 	new_player->y = 1;
 	new_player->x = 1;
+#else
+	new_player->y = ROOM_HEIGHT / 3;
+	new_player->x = ROOM_WIDTH / 3;
+#endif
+
 	new_player->moves = 1;
 	new_player->current_room = world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X];
 	new_player->items[MAP] = 1;
+#ifdef DEBUG
 	new_player->items[ARROW] = 1000;
 	new_player->items[FOOD] = 1000;
 	new_player->items[WINGS] = 1000;
 	new_player->items[STALL] = 1000;
+#endif
 	return new_player;
 }
 

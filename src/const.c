@@ -58,9 +58,12 @@ const struct color_set_t COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT] = {COLOR
 const char* ITEM_NAMES[ITEM_TYPE_COUNT] = {"Map", "Arrow", "Wings", "Food", "Stall"};
 
 const char* EFFECT_NAMES[EFFECT_TYPE_COUNT] = {"Fly", "Natural Regen (Every 30 moves)"};
-// const int BASE_EFFECT_DURATIONS[EFFECT_TYPE_COUNT] = {15, 10000};
-const int BASE_EFFECT_DURATIONS[EFFECT_TYPE_COUNT] = {15000, 10000};
+#ifdef DEBUG
+	const int BASE_EFFECT_DURATIONS[EFFECT_TYPE_COUNT] = {15000, 10000};
+#else
+	const int BASE_EFFECT_DURATIONS[EFFECT_TYPE_COUNT] = {15, 10000};
+#endif
 
-const char* ROOM_TYPE_NAMES[ROOM_TYPE_COUNT] = {"Home", "Countryside", "Countryside", "Store", "Hell", "Oasis"};
-const bool FALLING_FLOOR[ROOM_TYPE_COUNT] = {false, false, true, true, true, false};
-const int ROOM_TYPE_FG_COLORS[ROOM_TYPE_COUNT] = {COLOR_BLUE, COLOR_WHITE, COLOR_WHITE, COLOR_GREEN, COLOR_RED, COLOR_YELLOW};
+const char* ROOM_TYPE_NAMES[ROOM_TYPE_COUNT] = {"Home", "Countryside", "Countryside", "Store", "Hell", "Oasis", "Altar"};
+const bool FALLING_FLOOR[ROOM_TYPE_COUNT] = {false, false, true, true, true, false, false};
+const int ROOM_TYPE_FG_COLORS[ROOM_TYPE_COUNT] = {COLOR_BLUE, COLOR_WHITE, COLOR_WHITE, COLOR_GREEN, GET_6x6_COLOR(2, 0, 0), COLOR_YELLOW, COLOR_BLUE};

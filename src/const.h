@@ -1,6 +1,9 @@
 #pragma once
 #include <ncurses.h>
 #include "color.h"
+// Preprocessor flag for debug changes
+// comment out for actual playtesting
+#define DEBUG
 
 struct pos_t {
 	int y;
@@ -36,7 +39,9 @@ typedef enum {
 	ROOM_STORE,
 	ROOM_HELL,
 	ROOM_OASIS,
-	ROOM_TYPE_COUNT
+	ROOM_ALTAR,
+	ROOM_TYPE_COUNT,
+	ROOM_NONE
 } RoomType;
 
 typedef enum {
