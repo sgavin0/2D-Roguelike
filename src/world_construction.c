@@ -182,6 +182,12 @@ static void place_room_paths(struct room_t *room) {
 // We don't want the player to enter the room and get immediately swarmed 
 void place_room_entities(struct room_t *room, struct player_t *player) {
 	int entity_count = 10;
+	double entity_weights[ENTITY_TYPE_COUNT] = {0};
+	entity_weights[CREATURE] = 1;
+	entity_weights[AGILE] = 1;
+	entity_weights[BRUTE] = 1;
+	entity_weights[DEMON] = 0.1;
+	entity_weights[TURRET] = entity_weights[MOVING_TURRET] = 0.1;
 	switch(room->room_type) {
 		case ROOM_HOME: case ROOM_OASIS: case ROOM_HOME_BORDER:
 			break;
@@ -198,22 +204,9 @@ void place_room_entities(struct room_t *room, struct player_t *player) {
 					candidate_mob_pos.y = random_int_range(ROOM_Y_MIN, ROOM_Y_MAX);
 					candidate_mob_pos.x = random_int_range(ROOM_X_MIN, ROOM_X_MAX);
 				}
-				if(chance(0.05))
-					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = DEMON;
-				else if(chance(0.25))
-					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = CREATURE;
-				else if(chance(0.33))
-					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = AGILE;
-				else if(chance(0.5))
-					room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = BRUTE;
-				else {
-					if(chance(0.5))
-						room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = TURRET;
-					else
-						room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = MOVING_TURRET;
-				}
+				room->entities[candidate_mob_pos.y][candidate_mob_pos.x] = run_probability_distribution(entity_weights, ENTITY_TYPE_COUNT);
 			}
-		break;
+			break;
 	}
 }
 

@@ -5,6 +5,11 @@
 // comment out for actual playtesting
 #define DEBUG
 
+// for assert.h
+#ifndef DEBUG
+#define NDEBUG
+#endif
+
 struct pos_t {
 	int y;
 	int x;
