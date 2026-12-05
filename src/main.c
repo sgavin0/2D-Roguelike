@@ -7,8 +7,11 @@
 #include "input.h"
 #include "world_construction.h"
 #include "game_tick.h"
-#include "gui.h"
+#include "menu.h"
+#include "in_game_gui.h"
+#include "in_game_menu.h"
 #include "inventory.h"
+
 
 // from https://tldp.org/HOWTO/NCURSES-Programming-HOWTO/windows.html
 WINDOW *create_new_win(int height, int width, int starty, int startx)
@@ -47,6 +50,7 @@ struct player_t *create_new_player(struct world_t *world) {
 	return new_player;
 }
 
+static GuiState gui_state = MENU;
 int main(void)
 {
 	srand(time(NULL));
@@ -74,38 +78,38 @@ int main(void)
 	WINDOW *side_window = create_new_win(ROOM_HEIGHT + 2, ROOM_WIDTH / 2 + 2, ROOM_Y_MIN, ROOM_X_MAX + 4);
 	struct world_t *world = create_new_world();
 	struct player_t *player = create_new_player(world);
-	display_game(game_window, bottom_window, side_window, world, player);
 	while(true) {
-		InputType input = get_input();
-		switch (input) {
-			case INPUT_LEFT: case INPUT_UP: case INPUT_RIGHT: case INPUT_DOWN:
-				player_tick(player, world, input);
-				display_game(game_window, bottom_window, side_window, world, player);
-				break;
-			case INPUT_INVENTORY:
-				open_player_inventory(game_window, bottom_window, side_window, world, player);
-				display_game(game_window, bottom_window, side_window, world, player);
-				break;
-			case INPUT_ESCAPE:
-				delwin(game_window);
-				delwin(bottom_window);
-				delwin(side_window);
-				endwin();
-				free_world(world);
-				free(player);
-				return 0;
-				break;
-			default:
-				break;
+		if(gui_state == MENU) {
+			gui_state = run_player_menu(game_window, bottom_window, side_window);
+		} 
+		if(gui_state == IN_GAME) {
+			display_game(game_window, bottom_window, side_window, world, player);
+			InputType input = get_input();
+			switch (input) {
+				case INPUT_LEFT: case INPUT_UP: case INPUT_RIGHT: case INPUT_DOWN:
+					player_tick(player, world, input);
+					display_game(game_window, bottom_window, side_window, world, player);
+					break;
+				case INPUT_INVENTORY:
+					open_player_inventory(game_window, bottom_window, side_window, world, player);
+					display_game(game_window, bottom_window, side_window, world, player);
+					break;
+				case INPUT_ESCAPE:
+					gui_state = run_in_game_menu(game_window, bottom_window, side_window);
+					break;
+				default:
+					break;
+			}
+		} 
+		if(gui_state == GAME_END) {
+			delwin(game_window);
+			delwin(bottom_window);
+			delwin(side_window);
+			endwin();
+			free_world(world);
+			free(player);
+			return 0;
 		}
 	}
-
-	delwin(game_window);
-	delwin(bottom_window);
-	delwin(side_window);
-	endwin();
-	free_world(world);
-	free(player);
-	return 0;
 }
 

@@ -284,3 +284,4 @@ void player_tick(struct player_t *player, struct world_t *world, InputType input
 
 	player->moves++;
 }
+

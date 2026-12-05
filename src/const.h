@@ -3,7 +3,7 @@
 #include "color.h"
 // Preprocessor flag for debug changes
 // comment out for actual playtesting
-#define DEBUG
+// #define DEBUG
 
 // for assert.h
 #ifndef DEBUG
@@ -173,3 +173,9 @@ extern const struct color_set_t COLOR_SET_BORDER;
 extern const struct color_set_t COLOR_SET_MENU_TEXT;
 extern const struct color_set_t COLOR_SET_VISITED_ROOM;
 
+typedef enum {
+	MENU,
+	IN_GAME,
+	IN_GAME_MENU,
+	GAME_END,
+} GuiState;

@@ -215,6 +215,7 @@ void place_room_entities(struct room_t *room, struct player_t *player) {
 		[CREATURE] = 1,
 		[AGILE] = 1,
 		[BRUTE] = 1,
+		[DEMON] = 0.1,
 		[TURRET] = 0.1,
 		[MOVING_TURRET] = 0.1,
 	};
@@ -243,7 +244,7 @@ void place_room_collectibles(struct room_t *room, struct player_t *player) {
 	switch(room->room_type) {
 		case ROOM_HOME:
 			break;
-		case ROOM_HOME_BORDER: case ROOM_OASIS:
+		case ROOM_HOME_BORDER: case ROOM_OASIS: case ROOM_ALTAR:
 			collectible_weights[NATURAL_REGEN_PICKUP] = 0;
 			place_random_collectibles(collectible_count, collectible_weights, room, player);
 			break;
@@ -307,7 +308,7 @@ struct world_t *create_new_world(void)
 	for(int y = 0; y < WORLD_HEIGHT; y++) {
 		for(int x = 0; x < WORLD_WIDTH; x++) {
 			// Place all the endpoints first
-			// That way if somebody else puts paths on the edge, they
+			// That way if place_room_paths() puts paths on the edge, they
 			// won't be treated as endpoints in the next iteration
 			place_room_endpoints(new_world->rooms[y][x], new_world);
 			new_world->rooms[y][x]->has_endpoints = true;

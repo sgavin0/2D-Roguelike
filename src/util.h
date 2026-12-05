@@ -13,5 +13,5 @@ int pos_is_room_corner(int y, int x);
 int pos_is_world_corner(int y, int x);
 bool pos_equal(struct pos_t pos1, struct pos_t pos2);
 bool approx_equal(double d1, double d2);
-
 int run_probability_distribution(const double* weights, int length);
+
