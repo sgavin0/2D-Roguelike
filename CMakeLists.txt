@@ -8,11 +8,11 @@ add_executable(roguelike
 	src/color.c 
 	src/input.c
 	src/world_construction.c
-	src/game_tick.c
 	src/menu.c
-	src/in_game_gui.c
-	src/in_game_menu.c
-	src/inventory.c
+	src/game_tick.c
+	src/game_display.c
+	src/game_menu.c
+	src/game_inventory.c
 )
 
 

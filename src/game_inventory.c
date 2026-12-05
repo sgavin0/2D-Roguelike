@@ -2,7 +2,7 @@
 #include "util.h"
 #include "color.h"
 #include "input.h"
-#include "in_game_gui.h"
+#include "game_display.h"
 #include "game_tick.h"
 #include <ncurses.h>
 

@@ -8,9 +8,9 @@
 #include "world_construction.h"
 #include "game_tick.h"
 #include "menu.h"
-#include "in_game_gui.h"
-#include "in_game_menu.h"
-#include "inventory.h"
+#include "game_display.h"
+#include "game_menu.h"
+#include "game_inventory.h"
 
 
 // from https://tldp.org/HOWTO/NCURSES-Programming-HOWTO/windows.html
