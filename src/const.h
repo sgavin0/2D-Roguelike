@@ -175,7 +175,7 @@ extern const struct color_set_t COLOR_SET_VISITED_ROOM;
 
 typedef enum {
 	MENU,
-	IN_GAME,
-	IN_GAME_MENU,
+	GAME_TICK,
+	GAME_MENU,
 	GAME_END,
 } GuiState;

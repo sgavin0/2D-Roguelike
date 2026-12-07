@@ -13,7 +13,7 @@ const char* GAME_MENU_OPTION_NAMES[GAME_MENU_OPTION_COUNT] = {
 	[GAME_MENU_QUIT] = "Quit"
 };
 
-GuiState run_in_game_menu(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window) {
+GuiState run_game_menu(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window) {
 	GameMenuOptionType selected_item = 0;
 	while(true) {
 		werase(game_window);
@@ -54,13 +54,13 @@ GuiState run_in_game_menu(WINDOW *game_window, WINDOW *bottom_window, WINDOW *si
 						return GAME_END;
 						break;
 					case GAME_MENU_RESUME:
-						return IN_GAME;
+						return GAME_TICK;
 						break;
 					default:
 						break;
 				}
 			case INPUT_ESCAPE: case INPUT_INVENTORY:
-				return IN_GAME;
+				return GAME_TICK;
 				break;
 			default:
 				continue;

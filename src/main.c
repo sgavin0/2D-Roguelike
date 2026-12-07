@@ -82,7 +82,7 @@ int main(void)
 		if(gui_state == MENU) {
 			gui_state = run_player_menu(game_window, bottom_window, side_window);
 		} 
-		if(gui_state == IN_GAME) {
+		if(gui_state == GAME_TICK) {
 			display_game(game_window, bottom_window, side_window, world, player);
 			InputType input = get_input();
 			switch (input) {
@@ -95,7 +95,7 @@ int main(void)
 					display_game(game_window, bottom_window, side_window, world, player);
 					break;
 				case INPUT_ESCAPE:
-					gui_state = run_in_game_menu(game_window, bottom_window, side_window);
+					gui_state = run_game_menu(game_window, bottom_window, side_window);
 					break;
 				default:
 					break;

@@ -51,8 +51,6 @@ static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW 
 	}
 }
 
-// TODO:
-//
 static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	static const int MAP_BORDER_MARGIN_Y = 3;
 	static const int MAP_BORDER_MARGIN_X = 6;

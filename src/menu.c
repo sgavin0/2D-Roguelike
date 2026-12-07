@@ -2,7 +2,6 @@
 #include "const.h"
 #include "input.h"
 
-//stub
 GuiState run_player_menu(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window) {
 	werase(game_window);
 	werase(bottom_window);
@@ -20,7 +19,7 @@ GuiState run_player_menu(WINDOW *game_window, WINDOW *bottom_window, WINDOW *sid
 			case INPUT_ESCAPE:
 				return GAME_END;
 			default:
-				return IN_GAME;
+				return GAME_TICK;
 
 		}
 	}
