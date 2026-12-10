@@ -2,7 +2,8 @@
 #include "const.h"
 #include "input.h"
 
-GuiState run_player_menu(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window) {
+// stub
+GuiState run_menu(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window) {
 	werase(game_window);
 	werase(bottom_window);
 	werase(side_window);

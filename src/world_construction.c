@@ -232,7 +232,7 @@ void place_room_entities(struct room_t *room, struct player_t *player) {
 	}
 }
 
-void place_room_collectibles(struct room_t *room, struct player_t *player) {
+void place_room_collectibles(struct world_t *world, struct room_t *room, struct player_t *player) {
 	int collectible_count = 3;
 	double collectible_weights[COLLECTIBLE_TYPE_COUNT] = {
 		[ARROW_PICKUP] = 1,
@@ -244,7 +244,17 @@ void place_room_collectibles(struct room_t *room, struct player_t *player) {
 	switch(room->room_type) {
 		case ROOM_HOME:
 			break;
-		case ROOM_HOME_BORDER: case ROOM_OASIS: case ROOM_ALTAR:
+		case ROOM_HOME_BORDER:
+			// only place collectibles for the first ROOM_HOME_BORDER the player enters
+			if(!world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X - 1]->has_been_entered
+			&& !world->rooms[WORLD_CENTER_Y - 1][WORLD_CENTER_X]->has_been_entered
+			&& !world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X + 1]->has_been_entered
+			&& !world->rooms[WORLD_CENTER_Y + 1][WORLD_CENTER_X]->has_been_entered) {
+				collectible_weights[NATURAL_REGEN_PICKUP] = 0;
+				place_random_collectibles(collectible_count, collectible_weights, room, player);
+			}
+			break;
+		case ROOM_OASIS: case ROOM_ALTAR:
 			collectible_weights[NATURAL_REGEN_PICKUP] = 0;
 			place_random_collectibles(collectible_count, collectible_weights, room, player);
 			break;

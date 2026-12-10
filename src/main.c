@@ -80,18 +80,18 @@ int main(void)
 	struct player_t *player = create_new_player(world);
 	while(true) {
 		if(gui_state == MENU) {
-			gui_state = run_player_menu(game_window, bottom_window, side_window);
+			gui_state = run_menu(game_window, bottom_window, side_window);
 		} 
 		if(gui_state == GAME_TICK) {
 			display_game(game_window, bottom_window, side_window, world, player);
 			InputType input = get_input();
 			switch (input) {
 				case INPUT_LEFT: case INPUT_UP: case INPUT_RIGHT: case INPUT_DOWN:
-					player_tick(player, world, input);
+					player_tick(world, player, input);
 					display_game(game_window, bottom_window, side_window, world, player);
 					break;
 				case INPUT_INVENTORY:
-					open_player_inventory(game_window, bottom_window, side_window, world, player);
+					run_inventory(game_window, bottom_window, side_window, world, player);
 					display_game(game_window, bottom_window, side_window, world, player);
 					break;
 				case INPUT_ESCAPE:

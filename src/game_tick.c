@@ -218,7 +218,7 @@ void environment_tick(struct player_t *player) {
 	
 }
 
-void player_tick(struct player_t *player, struct world_t *world, InputType input) {
+void player_tick(struct world_t *world, struct player_t *player, InputType input) {
 	struct room_t *room = player->current_room;
 
 	int movement_x = 0;
@@ -261,7 +261,7 @@ void player_tick(struct player_t *player, struct world_t *world, InputType input
 			player->x = new_x;
 			if(!new_room->has_been_entered) {
 				place_room_entities(new_room, player);
-				place_room_collectibles(new_room, player);
+				place_room_collectibles(world, new_room, player);
 			}
 			player->current_room = new_room;
 			player->effect_durations[NATURAL_REGEN] = 0;

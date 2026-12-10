@@ -172,7 +172,7 @@ static void use_player_item(ItemType selected_item, WINDOW *game_window, WINDOW 
 	}
 }
 
-void open_player_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, 
+void run_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, 
 			   struct world_t *world, struct player_t *player) {
 	ItemType selected_item = 0;
 	while(true) {
