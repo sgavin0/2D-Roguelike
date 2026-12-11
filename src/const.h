@@ -2,7 +2,7 @@
 #include <ncurses.h>
 #include "color.h"
 // Preprocessor flag for debug changes
-// #define DEBUG
+#define DEBUG
 
 // Preprocessor flag to disable asserts
 // #define NDEBUG

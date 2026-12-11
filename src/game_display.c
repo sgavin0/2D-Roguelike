@@ -62,7 +62,7 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 	mvwprintw(bottom_window, 1, 1, "Room pos: (%d, %d)",
 		   				(room->x - WORLD_WIDTH / 2) * 1, (room->y - WORLD_HEIGHT / 2) * -1);
 	int y = 0;
-	for(int i = 0, y = 0; i < EFFECT_TYPE_COUNT; i++) {
+	for(int i = 0; i < EFFECT_TYPE_COUNT; i++) {
 		if(player->effect_durations[i] == 0) {
 			continue;
 		}
@@ -70,7 +70,7 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 		y++;
 	}
 #ifdef DEBUG
-	mvwprintw(bottom_window, 2 + y + 1, 1, "DEBUG MODE");
+	mvwprintw(bottom_window, 2 + y, 1, "DEBUG MODE");
 #endif
 
 	wset_color_set(side_window, COLOR_SET_MENU_TEXT);
