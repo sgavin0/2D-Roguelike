@@ -2,13 +2,10 @@
 #include <ncurses.h>
 #include "color.h"
 // Preprocessor flag for debug changes
-// comment out for actual playtesting
 // #define DEBUG
 
-// for assert.h
-#ifndef DEBUG
-#define NDEBUG
-#endif
+// Preprocessor flag to disable asserts
+// #define NDEBUG
 
 struct pos_t {
 	int y;

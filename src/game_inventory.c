@@ -5,6 +5,7 @@
 #include "game_display.h"
 #include "game_tick.h"
 #include <ncurses.h>
+#include "assert.h"
 
 static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	display_game(game_window, bottom_window, side_window, world, player);
@@ -174,6 +175,7 @@ static void use_player_item(ItemType selected_item, WINDOW *game_window, WINDOW 
 
 void run_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, 
 			   struct world_t *world, struct player_t *player) {
+	int selected_item_y = 0;
 	ItemType selected_item = 0;
 	while(true) {
 		werase(game_window);
@@ -185,34 +187,49 @@ void run_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_wind
 
 		wset_color_set(bottom_window, COLOR_SET_MENU_TEXT);
 		mvwprintw(bottom_window, 1, 1, "Choose item");
-		for(int i = 0; i < ITEM_TYPE_COUNT; i++) {
-			if(i == selected_item) {
+		int item_types_owned = 0;
+		for(int i = 0, y = 0; i < ITEM_TYPE_COUNT; i++) {
+			if(player->items[i] == 0) {
+				continue;
+			}
+			if(y == selected_item_y) {
 				wset_color(game_window, COLOR_BLUE, COLOR_BLACK, A_NORMAL);
-				mvwprintw(game_window, i + 1, 2, ">");
+				mvwprintw(game_window, y + 1, 2, ">");
 				wset_color(game_window, COLOR_WHITE, COLOR_BLACK, A_NORMAL);
 			}
-			mvwprintw(game_window, i + 1, 4, "%s: %d    ", ITEM_NAMES[i], player->items[i]);
+			mvwprintw(game_window, y + 1, 4, "%s: %d    ", ITEM_NAMES[i], player->items[i]);
+			y++;
+			item_types_owned++;
 		}
 		wrefresh(game_window);
 		wrefresh(bottom_window);
 		wrefresh(side_window);
 		InputType input = get_input();
+
 		switch(input) {
 			case INPUT_UP:
-				if(selected_item != 0) {
-					selected_item--;
+				if(selected_item_y != 0) {
+					selected_item_y--;
 				}
 				break;
 			case INPUT_DOWN:
-				if(selected_item + 1 < ITEM_TYPE_COUNT) {
-					selected_item++;
+				if(selected_item_y + 1 < item_types_owned) {
+					selected_item_y++;
 				}
 				break;
 			case INPUT_SELECT:
-				if(player->items[selected_item] != 0) {
-					use_player_item(selected_item, game_window, bottom_window, side_window, world, player);
+				if(item_types_owned == 0)
 					return;
+				for(int i = 0; i < selected_item_y; i++) {
+					if(i + 1 < item_types_owned)
+						selected_item++;
+					while(player->items[selected_item] == 0) {
+						selected_item++;
+					}
 				}
+				assert(player->items[selected_item] != 0);
+				use_player_item(selected_item, game_window, bottom_window, side_window, world, player);
+				return;
 				break;
 			case INPUT_ESCAPE: case INPUT_INVENTORY:
 				return;

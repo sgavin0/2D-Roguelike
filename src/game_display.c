@@ -61,19 +61,27 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 	wset_color_set(bottom_window, COLOR_SET_MENU_TEXT);
 	mvwprintw(bottom_window, 1, 1, "Room pos: (%d, %d)",
 		   				(room->x - WORLD_WIDTH / 2) * 1, (room->y - WORLD_HEIGHT / 2) * -1);
-	int i;
-	for(i = 0; i < EFFECT_TYPE_COUNT; i++) {
-		mvwprintw(bottom_window, 2 + i, 1, "%s duration: %d", EFFECT_NAMES[i], player->effect_durations[i]);
+	int y = 0;
+	for(int i = 0, y = 0; i < EFFECT_TYPE_COUNT; i++) {
+		if(player->effect_durations[i] == 0) {
+			continue;
+		}
+		mvwprintw(bottom_window, 2 + y, 1, "%s duration: %d", EFFECT_NAMES[i], player->effect_durations[i]);
+		y++;
 	}
 #ifdef DEBUG
-	mvwprintw(bottom_window, 2 + i + 1, 1, "DEBUG MODE");
+	mvwprintw(bottom_window, 2 + y + 1, 1, "DEBUG MODE");
 #endif
 
 	wset_color_set(side_window, COLOR_SET_MENU_TEXT);
 	mvwprintw(side_window, 1, 1, "Health: %d", player->health);
 	mvwprintw(side_window, 3, 1, "Inventory: ");
-	for(i = 0; i < ITEM_TYPE_COUNT; i++) {
-		mvwprintw(side_window, 4 + i, 1, "%s: %d", ITEM_NAMES[i], player->items[i]);
+	for(int i = 0, y = 0; i < ITEM_TYPE_COUNT; i++) {
+		if(player->items[i] == 0) {
+			continue;
+		}
+		mvwprintw(side_window, 4 + y, 1, "%s: %d", ITEM_NAMES[i], player->items[i]);
+		y++;
 	}
 
 	wnoutrefresh(game_window);
