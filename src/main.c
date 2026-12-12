@@ -13,55 +13,18 @@
 #include "game_inventory.h"
 
 
-// from https://tldp.org/HOWTO/NCURSES-Programming-HOWTO/windows.html
-WINDOW *create_new_win(int height, int width, int starty, int startx)
-{
-	WINDOW *local_win;
-
-	local_win = newwin(height, width, starty, startx);
-	box(local_win, 0 , 0);		/* 0, 0 gives default characters 
-					 * for the vertical and horizontal
-					 * lines			*/
-	wrefresh(local_win);		/* Show that box 		*/
-	
-	return local_win;
-}
-
-struct player_t *create_new_player(struct world_t *world) {
-	struct player_t *new_player = calloc(1, sizeof(struct player_t));
-	new_player->health = MAX_HEALTH;
-#ifdef DEBUG
-	new_player->y = 1;
-	new_player->x = 1;
-#else
-	new_player->y = ROOM_HEIGHT / 3;
-	new_player->x = ROOM_WIDTH / 3;
-#endif
-
-	new_player->moves = 1;
-	new_player->current_room = world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X];
-	new_player->items[MAP] = 1;
-#ifdef DEBUG
-	new_player->items[ARROW] = 1000;
-	new_player->items[FOOD] = 1000;
-	new_player->items[WINGS] = 1000;
-	new_player->items[STALL] = 1000;
-#endif
-	return new_player;
-}
-
-static GuiState gui_state = MENU;
 int main(void)
 {
+	static GuiState gui_state = MENU;
 	srand(time(NULL));
 	// setup curses
-	initscr(); // turn on screen
-	noecho(); // do not echo user input
+	initscr();
+	noecho();
 	cbreak(); // do not buffer user input, retain ctrl-Z and ctrl-C
 	keypad(stdscr, TRUE); // enables extended charater input (function keys, numpad)
 	nodelay(stdscr, FALSE);
 	curs_set(0); // cursor appearance (0: invisible, 1: normal, 2: strong)
-	// default is 1000ms
+	// default escdelay is 1000ms
 	// can't be set to 0 because the esc key code is also used by NCURSES for certain
 	// multi key inputs like arrows
 	set_escdelay(25);
@@ -72,12 +35,16 @@ int main(void)
 	}
 	start_color();
 	refresh();
-	WINDOW *game_window = create_new_win(ROOM_HEIGHT + 2, ROOM_WIDTH + 2, ROOM_Y_MIN, ROOM_X_MIN);
-	WINDOW *bottom_window = create_new_win(ROOM_HEIGHT / 2.5 + 2, ROOM_WIDTH + ROOM_WIDTH / 2 + 5, 
-						ROOM_Y_MAX + 3, ROOM_X_MIN);
-	WINDOW *side_window = create_new_win(ROOM_HEIGHT + 2, ROOM_WIDTH / 2 + 2, ROOM_Y_MIN, ROOM_X_MAX + 4);
-	struct world_t *world = create_new_world();
-	struct player_t *player = create_new_player(world);
+	WINDOW *game_window;
+	WINDOW *bottom_window;
+	WINDOW *side_window;
+	struct world_t *world = calloc(1, sizeof(struct world_t));
+	struct player_t *player = calloc(1, sizeof(struct player_t));
+	game_window = newwin(ROOM_HEIGHT + 2, ROOM_WIDTH + 2, ROOM_Y_MIN, ROOM_X_MIN);
+	bottom_window = newwin(ROOM_HEIGHT / 2.5 + 2, ROOM_WIDTH + ROOM_WIDTH / 2 + 5, ROOM_Y_MAX + 3, ROOM_X_MIN);
+	side_window = newwin(ROOM_HEIGHT + 2, ROOM_WIDTH / 2 + 2, ROOM_Y_MIN, ROOM_X_MAX + 4);
+	reset_world(world);
+	reset_player(player, world);
 	while(true) {
 		if(gui_state == MENU) {
 			gui_state = run_menu(game_window, bottom_window, side_window);
@@ -95,7 +62,7 @@ int main(void)
 					display_game(game_window, bottom_window, side_window, world, player);
 					break;
 				case INPUT_ESCAPE:
-					gui_state = run_game_menu(game_window, bottom_window, side_window);
+					gui_state = run_game_menu(world, player, game_window, bottom_window, side_window);
 					break;
 				default:
 					break;

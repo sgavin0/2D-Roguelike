@@ -13,6 +13,10 @@ GuiState run_menu(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 	box(game_window, 0 , 0);
 	box(bottom_window, 0 , 0);
 	box(side_window, 0 , 0);
+	wnoutrefresh(game_window);
+	wnoutrefresh(bottom_window);
+	wnoutrefresh(side_window);
+	doupdate();
 
 	while(true) {
 		InputType input = get_input();	

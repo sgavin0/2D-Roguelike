@@ -161,7 +161,7 @@ static void use_player_item(ItemType selected_item, WINDOW *game_window, WINDOW 
 			break;
 		case FOOD:
 			player->items[FOOD]--;
-			player->health++;
+			player->health += 2;
 			break;
 		case STALL:
 			environment_tick(player);

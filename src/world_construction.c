@@ -176,7 +176,7 @@ static void place_room_paths(struct room_t *room) {
 	}
 }
 
-void place_random_entities(int entity_count, const double entity_weights[ENTITY_TYPE_COUNT], struct room_t *room, struct player_t *player) {
+static void place_random_entities(int entity_count, const double entity_weights[ENTITY_TYPE_COUNT], struct room_t *room, struct player_t *player) {
 	const int MIN_PLAYER_DISTANCE = 4;
 	for(int i = 0; i < entity_count; i++) {
 		struct pos_t candidate_mob_pos = {random_int_range(ROOM_Y_MIN, ROOM_Y_MAX), random_int_range(ROOM_X_MIN, ROOM_X_MAX)};
@@ -191,7 +191,7 @@ void place_random_entities(int entity_count, const double entity_weights[ENTITY_
 	}
 }
 
-void place_random_collectibles(int collectible_count, const double collectible_weights[COLLECTIBLE_TYPE_COUNT], struct room_t *room, struct player_t *player) {
+static void place_random_collectibles(int collectible_count, const double collectible_weights[COLLECTIBLE_TYPE_COUNT], struct room_t *room, struct player_t *player) {
 	const int MIN_PLAYER_DISTANCE = 5;
 	for(int i = 0; i < collectible_count; i++) {
 		struct pos_t candidate_collectible_pos = {random_int_range(ROOM_Y_MIN, ROOM_Y_MAX), random_int_range(ROOM_X_MIN, ROOM_X_MAX)};
@@ -282,36 +282,35 @@ struct room_t *create_new_room(int y, int x)
 	return new_room;
 }
 
-struct world_t *create_new_world(void)
+void reset_world(struct world_t *world)
 {
-	struct world_t *new_world = calloc(1, sizeof(struct world_t));
 	for(int y = 0; y < WORLD_HEIGHT; y++) {
 		for(int x = 0; x < WORLD_WIDTH; x++) {
     			struct room_t *new_room = create_new_room(y, x);
-			new_world->rooms[y][x] = new_room;
+			world->rooms[y][x] = new_room;
 		}
 	}
-	new_world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X]->room_type = ROOM_HOME;
-	new_world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X - 1]->room_type = ROOM_HOME_BORDER;
-	new_world->rooms[WORLD_CENTER_Y - 1][WORLD_CENTER_X]->room_type = ROOM_HOME_BORDER;
-	new_world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X + 1]->room_type = ROOM_HOME_BORDER;
-	new_world->rooms[WORLD_CENTER_Y + 1][WORLD_CENTER_X]->room_type = ROOM_HOME_BORDER;
-	new_world->rooms[WORLD_Y_MIN + 1][WORLD_X_MIN + 1]->room_type = ROOM_ALTAR;
-	new_world->rooms[WORLD_Y_MIN + 1][WORLD_X_MAX - 1]->room_type = ROOM_ALTAR;
-	new_world->rooms[WORLD_Y_MAX - 1][WORLD_X_MAX - 1]->room_type = ROOM_ALTAR;
-	new_world->rooms[WORLD_Y_MAX - 1][WORLD_X_MIN + 1]->room_type = ROOM_ALTAR;
+	world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X]->room_type = ROOM_HOME;
+	world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X - 1]->room_type = ROOM_HOME_BORDER;
+	world->rooms[WORLD_CENTER_Y - 1][WORLD_CENTER_X]->room_type = ROOM_HOME_BORDER;
+	world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X + 1]->room_type = ROOM_HOME_BORDER;
+	world->rooms[WORLD_CENTER_Y + 1][WORLD_CENTER_X]->room_type = ROOM_HOME_BORDER;
+	world->rooms[WORLD_Y_MIN + 1][WORLD_X_MIN + 1]->room_type = ROOM_ALTAR;
+	world->rooms[WORLD_Y_MIN + 1][WORLD_X_MAX - 1]->room_type = ROOM_ALTAR;
+	world->rooms[WORLD_Y_MAX - 1][WORLD_X_MAX - 1]->room_type = ROOM_ALTAR;
+	world->rooms[WORLD_Y_MAX - 1][WORLD_X_MIN + 1]->room_type = ROOM_ALTAR;
 	for(int y = 0; y < WORLD_HEIGHT; y++) {
 		for(int x = 0; x < WORLD_WIDTH; x++) {
-			if(new_world->rooms[y][x]->room_type != ROOM_NONE) {
+			if(world->rooms[y][x]->room_type != ROOM_NONE) {
 				continue;
 			} else if(chance(0.8)) {
-				new_world->rooms[y][x]->room_type = ROOM_DEFAULT;
+				world->rooms[y][x]->room_type = ROOM_DEFAULT;
 			} else if(chance(0.33)) {
-				new_world->rooms[y][x]->room_type = ROOM_STORE;
+				world->rooms[y][x]->room_type = ROOM_STORE;
 			} else if(chance(0.5)) {
-				new_world->rooms[y][x]->room_type = ROOM_HELL;
+				world->rooms[y][x]->room_type = ROOM_HELL;
 			} else {
-				new_world->rooms[y][x]->room_type = ROOM_OASIS;
+				world->rooms[y][x]->room_type = ROOM_OASIS;
 			}
 		}
 	}
@@ -320,21 +319,44 @@ struct world_t *create_new_world(void)
 			// Place all the endpoints first
 			// That way if place_room_paths() puts paths on the edge, they
 			// won't be treated as endpoints in the next iteration
-			place_room_endpoints(new_world->rooms[y][x], new_world);
-			new_world->rooms[y][x]->has_endpoints = true;
+			place_room_endpoints(world->rooms[y][x], world);
+			world->rooms[y][x]->has_endpoints = true;
 		}
 	}
 	for(int y = 0; y < WORLD_HEIGHT; y++) {
 		for(int x = 0; x < WORLD_WIDTH; x++) {
 			;
-			place_room_paths(new_world->rooms[y][x]);
-			new_world->rooms[y][x]->has_paths = true;
+			place_room_paths(world->rooms[y][x]);
+			world->rooms[y][x]->has_paths = true;
 		}
 	}
-	return new_world;
+}
+
+void reset_player(struct player_t *player, struct world_t *world) {
+	player->health = MAX_HEALTH;
+#ifdef DEBUG
+	player->y = 1;
+	player->x = 1;
+#else
+	player->y = ROOM_HEIGHT / 3;
+	player->x = ROOM_WIDTH / 3;
+#endif
+
+	player->moves = 1;
+	player->current_room = world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X];
+	player->items[MAP] = 1;
+#ifdef DEBUG
+	player->items[ARROW] = 1000;
+	player->items[FOOD] = 1000;
+	player->items[WINGS] = 1000;
+	player->items[STALL] = 1000;
+#endif
 }
 
 void free_world(struct world_t *world) {
+	if(world == NULL) {
+		return;
+	}
 	for(int row = WORLD_Y_MIN; row < WORLD_HEIGHT; row++) {
 		for(int col = WORLD_X_MIN; col < WORLD_WIDTH; col++) {
 			free(world->rooms[row][col]);
