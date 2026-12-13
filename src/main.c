@@ -46,37 +46,41 @@ int main(void)
 	reset_world(world);
 	reset_player(player, world);
 	while(true) {
-		if(gui_state == MENU) {
-			gui_state = run_menu(game_window, bottom_window, side_window);
-		} 
-		if(gui_state == GAME_TICK) {
-			display_game(game_window, bottom_window, side_window, world, player);
-			InputType input = get_input();
-			switch (input) {
-				case INPUT_LEFT: case INPUT_UP: case INPUT_RIGHT: case INPUT_DOWN:
-					player_tick(world, player, input);
-					display_game(game_window, bottom_window, side_window, world, player);
-					break;
-				case INPUT_INVENTORY:
-					run_inventory(game_window, bottom_window, side_window, world, player);
-					display_game(game_window, bottom_window, side_window, world, player);
-					break;
-				case INPUT_ESCAPE:
-					gui_state = run_game_menu(world, player, game_window, bottom_window, side_window);
-					break;
-				default:
-					break;
+		switch(gui_state) {
+			case MENU:
+				gui_state = run_menu(game_window, bottom_window, side_window);
+				break;
+			case GAME_TICK:
+				display_game(game_window, bottom_window, side_window, world, player);
+				InputType input = get_input();
+				switch (input) {
+					case INPUT_LEFT: case INPUT_UP: case INPUT_RIGHT: case INPUT_DOWN:
+						player_tick(world, player, input);
+						display_game(game_window, bottom_window, side_window, world, player);
+						break;
+					case INPUT_INVENTORY:
+						run_inventory(game_window, bottom_window, side_window, world, player);
+						display_game(game_window, bottom_window, side_window, world, player);
+						break;
+					case INPUT_ESCAPE:
+						gui_state = GAME_MENU;
+						break;
+					default:
+						break;
+				}
+				break;
+			case GAME_MENU:
+				gui_state = run_game_menu(world, player, game_window, bottom_window, side_window);
+				break;
+			case GAME_END:
+				delwin(game_window);
+				delwin(bottom_window);
+				delwin(side_window);
+				endwin();
+				free_world(world);
+				free(player);
+				return 0;
 			}
-		} 
-		if(gui_state == GAME_END) {
-			delwin(game_window);
-			delwin(bottom_window);
-			delwin(side_window);
-			endwin();
-			free_world(world);
-			free(player);
-			return 0;
 		}
 	}
-}
 

@@ -13,6 +13,7 @@ add_executable(roguelike
 	src/game_display.c
 	src/game_menu.c
 	src/game_inventory.c
+	src/confirmation_menu.c
 )
 
 
