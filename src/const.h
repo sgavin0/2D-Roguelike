@@ -1,14 +1,6 @@
 #pragma once
 #include <ncurses.h>
 #include "color.h"
-// Preprocessor flag for debug changes
-// #define DEBUG
-
-// Preprocessor flag to disable asserts
-// NOTE: this sucks because it only works if this file const.h is included before assert.h
-// TODO: make this be an optional compile flag instead
-
-// #define NDEBUG
 
 struct pos_t {
 	int y;

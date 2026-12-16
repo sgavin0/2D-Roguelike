@@ -1,8 +1,8 @@
-#include <math.h>
 #include <ncurses.h>
-#include "const.h"
+#include <math.h>
 #include <stdlib.h>
 #include <assert.h>
+#include "const.h"
 
 float random_float_range(float min, float max) {
 	float scale = (float)rand() / (float)RAND_MAX;

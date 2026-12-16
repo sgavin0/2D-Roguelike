@@ -1,5 +1,5 @@
-#include "const.h"
 #include <stdlib.h>
+#include "const.h"
 #include "util.h"
 
 static void copy_row(char layer_1[ROOM_HEIGHT][ROOM_WIDTH], int row_1, char layer_2[ROOM_HEIGHT][ROOM_WIDTH], int row_2) {
@@ -223,7 +223,8 @@ void place_room_entities(struct room_t *room, struct player_t *player) {
 		case ROOM_HOME: case ROOM_OASIS: case ROOM_HOME_BORDER:
 			break;
 		case ROOM_HELL:
-			entity_count *= 3;
+			entity_count *= 2.5;
+			entity_weights[DEMON] = 0.8;
 			place_random_entities(entity_count, entity_weights, room, player);
 			break;
 		default:
@@ -344,6 +345,10 @@ void reset_player(struct player_t *player, struct world_t *world) {
 
 	player->moves = 1;
 	player->current_room = world->rooms[WORLD_CENTER_Y][WORLD_CENTER_X];
+
+	for(int i = 0; i < ITEM_TYPE_COUNT; i++) {
+		player->items[i] = 0;
+	} 
 	player->items[MAP] = 1;
 #ifdef DEBUG
 	player->items[ARROW] = 1000;

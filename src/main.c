@@ -1,7 +1,7 @@
-#include <stdio.h>
 #include <stdlib.h>
 #include <ncurses.h>
 #include <time.h>
+#include <assert.h>
 
 #include "const.h"
 #include "input.h"
@@ -15,6 +15,7 @@
 
 int main(void)
 {
+	assert(false);
 	static GuiState gui_state = MENU;
 	srand(time(NULL));
 	// setup curses

@@ -1,5 +1,5 @@
 #pragma once
-#include <ncursesw/ncurses.h>
+#include <ncurses.h>
 
 struct color_set_t {
 	int fg;

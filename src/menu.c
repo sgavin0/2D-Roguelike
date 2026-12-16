@@ -1,4 +1,4 @@
-#include "ncurses.h"
+#include <ncurses.h>
 #include "const.h"
 #include "input.h"
 

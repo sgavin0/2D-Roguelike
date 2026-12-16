@@ -3,6 +3,12 @@
 #include "color.h"
 #include "input.h"
 
+typedef enum {
+	NO_CONFIRM,
+	CONFIRM,
+	CONFIRMATION_MENU_OPTION_COUNT
+} ConfirmationMenuOptionType;
+
 const char* CONFIRMATION_MENU_OPTION_NAMES[CONFIRMATION_MENU_OPTION_COUNT] = {
 	[NO_CONFIRM] = "No",
 	[CONFIRM] = "Yes"

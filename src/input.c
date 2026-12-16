@@ -1,5 +1,5 @@
-#include "const.h"
 #include <ctype.h>
+#include "const.h"
 
 #define KEY_ESCAPE 27
 InputType get_input() {

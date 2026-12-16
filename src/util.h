@@ -1,5 +1,5 @@
 #pragma once
-#include <ncursesw/ncurses.h>
+#include <ncurses.h>
 #include "const.h"
 
 float random_float_range(float min, float max);
