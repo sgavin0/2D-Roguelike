@@ -1,7 +1,9 @@
+#include <ncurses.h>
+#include <string.h>
 #include "const.h"
 #include "color.h"
 #include "util.h"
-#include <ncurses.h>
+#include "message.h"
 
 void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window,
 		  struct world_t *world, struct player_t *player) {
@@ -69,8 +71,15 @@ void display_game(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_windo
 		mvwprintw(bottom_window, 2 + y, 1, "%s duration: %d", EFFECT_NAMES[i], player->effect_durations[i]);
 		y++;
 	}
+	const char* message = message_pop();
+	for(int i = 0; i < 3 && message != NULL; i++) {
+		mvwprintw(bottom_window, 2 + y, 1, "%s", message);
+		y++;
+		message = message_pop();
+	}
 #ifdef DEBUG
 	mvwprintw(bottom_window, 2 + y, 1, "DEBUG MODE");
+	y++;
 #endif
 
 	wset_color_set(side_window, COLOR_SET_MENU_TEXT);

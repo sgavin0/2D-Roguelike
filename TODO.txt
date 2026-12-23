@@ -1,7 +1,21 @@
 
 	- Figure out why the map is visually glitchy
-	- Not that important: Improve map scrolling: currently the map cursor binds to the bottom and right edges of the map
+	- Improve map scrolling: currently the map cursor binds to the bottom and right edges of the map
 
-	- Implement different room design and different entities for different room types
-	- Make room design more complicated than just randomly placing room types through the world
-	- Add a main menu and ability to save progress
+	- Consider making messages last longer: currently they only last one tick. Probably this would be a separate stack in game_display
+	- Implement the store room type
+	- Make world layout more complicated than just randomly placing room types through the world
+	- Add treasure rooms: surrounded by a harder version of hell on all 8 directions, but has good loot
+	- Maybe improve arrow code, so it's more predictable & powerful
+		- An idea is make player arrows behave differently than mob arrows
+	- Maybe nerf wings. Currently the game has no counter to wings other than just not giving you them.
+		- An idea is to make certain rooms disallow using wings. Either it would be as simple as certain room types wouldn't let you consume wings (though you would still keep the fly effect if wings were consumed before entering hte room), or it would be that you also can't fly between rooms, meanin g there would be no possible way to ever have the fly effect in rooms types that disallow fly
+	- Add death
+	- Add saving
+	- Add more variation to room design, i've just been reusing the same thing over and over
+	- Complete the main menu
+		- Probably can be very simple: could have some simple ascii art, and a few options (start, settings, help, credits)
+	- Add settings menu?
+		- Probably postpone until later. Not sure what settings I would add to it. I guess rebinds?
+
+	- Make an actual prototype: implement the altar room type, implement an end to the game

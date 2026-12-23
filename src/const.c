@@ -39,6 +39,7 @@ const int FLOOR_TILES[FLOOR_TYPE_COUNT] = {
 	[FLOOR_NONE] = ' ',
 	[PATH] = '#'
 };
+
 const int ENTITY_TILES[ENTITY_TYPE_COUNT] = {
 	[ENTITY_NONE] = ' ',
 	[CREATURE] = 'C',
@@ -51,20 +52,6 @@ const int ENTITY_TILES[ENTITY_TYPE_COUNT] = {
 	[ARROW_UP] = '^',
 	[ARROW_RIGHT] = '>',
 	[ARROW_DOWN] = 'v'
-};
-
-const int ENTITY_FG_COLORS[ENTITY_TYPE_COUNT] = {
-	[ENTITY_NONE] = -1,
-	[CREATURE] = COLOR_RED,
-	[BRUTE] = COLOR_RED,
-	[AGILE] = COLOR_RED,
-	[DEMON] = GET_6x6_COLOR(1, 0, 1),
-	[TURRET] = COLOR_RED,
-	[MOVING_TURRET] = COLOR_BRIGHT_RED,
-	[ARROW_LEFT] = COLOR_RED,
-	[ARROW_UP] = COLOR_RED,
-	[ARROW_RIGHT] = COLOR_RED,
-	[ARROW_DOWN] = COLOR_RED
 };
 const int ENTITY_COLLISION_DAMAGE[ENTITY_TYPE_COUNT] = {
 	[ENTITY_NONE] = 0,
@@ -104,6 +91,32 @@ const int ENTITY_COLLISION_PICKUP_COUNTS[ENTITY_TYPE_COUNT] = {
 	[ARROW_UP] = -1,
 	[ARROW_RIGHT] = -1,
 	[ARROW_DOWN] = -1
+};
+const char* ENTITY_COLLISION_MESSAGES[ENTITY_TYPE_COUNT] = {
+	[ENTITY_NONE] = NULL,
+	[CREATURE] = "A creature hit you! You take one damage",
+	[BRUTE] = "A brute hit you! You take two damage",
+	[AGILE] = "An agile hit you! You take one damage",
+	[DEMON] = "A demon hit you! You take four damage",
+	[TURRET] = "You cleared a turret. You pick up two arrows",
+	[MOVING_TURRET] = "You cleared a moving turret. You pick up one arrow",
+	[ARROW_LEFT] = "An arrow hit you! You take one damage",
+	[ARROW_UP] = "An arrow hit you! You take one damage",
+	[ARROW_RIGHT] = "An arrow hit you! You take one damage",
+	[ARROW_DOWN] = "An arrow hit you! You take one damage",
+};
+const int ENTITY_FG_COLORS[ENTITY_TYPE_COUNT] = {
+	[ENTITY_NONE] = -1,
+	[CREATURE] = COLOR_RED,
+	[BRUTE] = COLOR_RED,
+	[AGILE] = COLOR_RED,
+	[DEMON] = GET_6x6_COLOR(1, 0, 1),
+	[TURRET] = COLOR_RED,
+	[MOVING_TURRET] = COLOR_BRIGHT_RED,
+	[ARROW_LEFT] = COLOR_RED,
+	[ARROW_UP] = COLOR_RED,
+	[ARROW_RIGHT] = COLOR_RED,
+	[ARROW_DOWN] = COLOR_RED
 };
 
 static const struct color_set_t COLOR_SET_ARROW = COLOR_SET_BLUE_BLACK_NORMAL;
@@ -151,6 +164,15 @@ const EffectType COLLECTIBLE_EFFECTS[COLLECTIBLE_TYPE_COUNT] = {
 	[STALL_PICKUP] = EFFECT_NONE,
 	[NATURAL_REGEN_PICKUP] = NATURAL_REGEN
 };
+const char* COLLECTIBLE_PICKUP_MESSAGES[COLLECTIBLE_TYPE_COUNT] = {
+	[COLLECTIBLE_NONE] = NULL,
+	[ARROW_PICKUP] = "You pick up an arrow",
+	[WINGS_PICKUP] = "You pick up wings",
+	[FOOD_PICKUP] = "You pick a ration of food",
+	[STALL_PICKUP] = "You pick up three stalls",
+	[NATURAL_REGEN_PICKUP] = "You gain natural regen for the rest of the room",
+};
+
 const struct color_set_t COLLECTIBLE_COLOR_SETS[COLLECTIBLE_TYPE_COUNT] = {
 	[COLLECTIBLE_NONE] = COLOR_SET_BORDER,
 	[ARROW_PICKUP] = COLOR_SET_ARROW,
@@ -166,6 +188,13 @@ const char* ITEM_NAMES[ITEM_TYPE_COUNT] = {
 	[WINGS] = "Wings",
 	[FOOD] = "Food",
 	[STALL] = "Stall",
+};
+const char* ITEM_USE_MESSAGES[ITEM_TYPE_COUNT] = {
+	[MAP] = "You read the map",
+	[ARROW] = "You fire an arrow",
+	[WINGS] = "You use wings",
+	[FOOD] = "You eat one ration of food. You gain one health",
+	[STALL] = "You use one stall",
 };
 
 const char* EFFECT_NAMES[EFFECT_TYPE_COUNT] = {

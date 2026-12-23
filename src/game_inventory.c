@@ -7,6 +7,7 @@
 #include "input.h"
 #include "game_display.h"
 #include "game_tick.h"
+#include "message.h"
 
 static void use_player_arrow(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
 	display_game(game_window, bottom_window, side_window, world, player);
@@ -148,8 +149,8 @@ static void use_player_map(WINDOW *game_window, WINDOW *bottom_window, WINDOW *s
 	}
 }
 
-static void use_player_item(ItemType selected_item, WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
-	switch(selected_item) {
+static void use_player_item(ItemType item, WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, struct world_t *world, struct player_t *player) {
+	switch(item) {
 		case MAP:
 			use_player_map(game_window, bottom_window, side_window, world, player);
 			break;
@@ -172,6 +173,7 @@ static void use_player_item(ItemType selected_item, WINDOW *game_window, WINDOW 
 		default:
 			break;
 	}
+	message_push(ITEM_USE_MESSAGES[item]);
 }
 
 void run_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, 

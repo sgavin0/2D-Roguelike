@@ -2,6 +2,7 @@
 #include "util.h"
 #include "string.h"
 #include "world_construction.h"
+#include "message.h"
 
 static EntityType get_entity(int i, struct room_t *room, struct pos_t *out_pos) {
 	for(int row = 0; row < ROOM_HEIGHT; row++) {
@@ -23,6 +24,7 @@ static EntityType get_entity(int i, struct room_t *room, struct pos_t *out_pos) 
 static void check_player_collision(struct player_t *player) {
 	EntityType entity = player->current_room->entities[player->y][player->x];
 	player->health -= ENTITY_COLLISION_DAMAGE[entity];
+	message_push(ENTITY_COLLISION_MESSAGES[entity]);
 	if(ENTITY_COLLISION_PICKUPS[entity] != ITEM_NONE)
 		player->items[ENTITY_COLLISION_PICKUPS[entity]] += ENTITY_COLLISION_PICKUP_COUNTS[entity];
 	player->current_room->entities[player->y][player->x] = ENTITY_NONE;
@@ -30,6 +32,7 @@ static void check_player_collision(struct player_t *player) {
 
 static void check_player_pickup(struct player_t *player) {
 	int collectible = player->current_room->collectibles[player->y][player->x];
+	message_push(COLLECTIBLE_PICKUP_MESSAGES[collectible]);
 	if(COLLECTIBLE_PICKUPS[collectible] != ITEM_NONE) {
 		player->items[COLLECTIBLE_PICKUPS[collectible]] += COLLECTIBLE_PICKUP_COUNTS[collectible];
 	}
@@ -208,8 +211,9 @@ static void update_mobs(struct player_t *player) {
 void environment_tick(struct player_t *player) {
 	check_player_collision(player);
 
-	// process arrows first, so that they may be more lethal
-	// Before I did this arrows would really struggle to actually kill mobs.
+	// process arrows first
+	// Before I did this arrows would really struggle to actually kill mobs,
+	// they would often just fly right through which is definitely bad
 	update_arrows(player);
 	update_mobs(player);
 
@@ -268,6 +272,7 @@ void player_tick(struct world_t *world, struct player_t *player, InputType input
 		} else {
 			return;
 		}
+		message_push("You entered a new room");
 	} else {
 		return;
 	}

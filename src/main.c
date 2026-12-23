@@ -12,11 +12,10 @@
 #include "game_menu.h"
 #include "game_inventory.h"
 
-
 int main(void)
 {
-	assert(false);
-	static GuiState gui_state = MENU;
+	GuiState gui_state = MENU;
+
 	srand(time(NULL));
 	// setup curses
 	initscr();
@@ -57,11 +56,9 @@ int main(void)
 				switch (input) {
 					case INPUT_LEFT: case INPUT_UP: case INPUT_RIGHT: case INPUT_DOWN:
 						player_tick(world, player, input);
-						display_game(game_window, bottom_window, side_window, world, player);
 						break;
 					case INPUT_INVENTORY:
 						run_inventory(game_window, bottom_window, side_window, world, player);
-						display_game(game_window, bottom_window, side_window, world, player);
 						break;
 					case INPUT_ESCAPE:
 						gui_state = GAME_MENU;
