@@ -17,7 +17,6 @@ int main(void)
 	GuiState gui_state = MENU;
 
 	srand(time(NULL));
-	// setup curses
 	initscr();
 	noecho();
 	cbreak(); // do not buffer user input, retain ctrl-Z and ctrl-C
@@ -34,7 +33,6 @@ int main(void)
 		return 1;
 	}
 	start_color();
-	refresh();
 	WINDOW *game_window;
 	WINDOW *bottom_window;
 	WINDOW *side_window;
@@ -49,16 +47,19 @@ int main(void)
 		switch(gui_state) {
 			case MENU:
 				gui_state = run_menu(game_window, bottom_window, side_window);
+				display_game(game_window, bottom_window, side_window, world, player);
 				break;
 			case GAME_TICK:
-				display_game(game_window, bottom_window, side_window, world, player);
+				;
 				InputType input = get_input();
 				switch (input) {
 					case INPUT_LEFT: case INPUT_UP: case INPUT_RIGHT: case INPUT_DOWN:
-						player_tick(world, player, input);
+						bool game_has_ticked = player_tick(world, player, input);
+						if(game_has_ticked)
+							display_game(game_window, bottom_window, side_window, world, player);
 						break;
 					case INPUT_INVENTORY:
-						run_inventory(game_window, bottom_window, side_window, world, player);
+						gui_state = GAME_INVENTORY;
 						break;
 					case INPUT_ESCAPE:
 						gui_state = GAME_MENU;
@@ -69,6 +70,11 @@ int main(void)
 				break;
 			case GAME_MENU:
 				gui_state = run_game_menu(world, player, game_window, bottom_window, side_window);
+				display_game(game_window, bottom_window, side_window, world, player);
+				break;
+			case GAME_INVENTORY:
+				gui_state = run_inventory(game_window, bottom_window, side_window, world, player);
+				display_game(game_window, bottom_window, side_window, world, player);
 				break;
 			case GAME_END:
 				delwin(game_window);

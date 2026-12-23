@@ -193,7 +193,7 @@ const char* ITEM_USE_MESSAGES[ITEM_TYPE_COUNT] = {
 	[MAP] = "You read the map",
 	[ARROW] = "You fire an arrow",
 	[WINGS] = "You use wings",
-	[FOOD] = "You eat one ration of food. You gain one health",
+	[FOOD] = "You gain one health",
 	[STALL] = "You use one stall",
 };
 
@@ -219,6 +219,17 @@ const char* ROOM_TYPE_NAMES[ROOM_TYPE_COUNT] = {
 	[ROOM_OASIS] = "Oasis",
 	[ROOM_ALTAR] = "Altar",
 };
+
+const char* ROOM_ENTER_MESSAGES[ROOM_TYPE_COUNT] = {
+	[ROOM_HOME] = "You come back home",
+	[ROOM_HOME_BORDER] = "You enter a room",
+	[ROOM_DEFAULT] = "You enter a room",
+	[ROOM_STORE] = "You enter a room with a store",
+	[ROOM_HELL] = "You enter hell",
+	[ROOM_OASIS] = "You enter an oasis",
+	[ROOM_ALTAR] = "You enter a room with an altar ",
+};
+
 const bool FALLING_FLOOR[ROOM_TYPE_COUNT] = {
 	[ROOM_HOME] = false,
 	[ROOM_HOME_BORDER] = false,

@@ -24,8 +24,8 @@ target_link_libraries(roguelike PRIVATE
 
 target_compile_definitions(roguelike PRIVATE
 # used in the code, various changes that make debugging easier
-DEBUG
+# DEBUG
 
 # for assert.h: uncomment to disable all asserts
-# NDEBUG
+NDEBUG
 )

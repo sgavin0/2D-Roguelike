@@ -176,7 +176,7 @@ static void use_player_item(ItemType item, WINDOW *game_window, WINDOW *bottom_w
 	message_push(ITEM_USE_MESSAGES[item]);
 }
 
-void run_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, 
+GuiState run_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_window, 
 			   struct world_t *world, struct player_t *player) {
 	int selected_item_y = 0;
 	ItemType selected_item = 0;
@@ -222,7 +222,7 @@ void run_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_wind
 				break;
 			case INPUT_SELECT:
 				if(item_types_owned == 0)
-					return;
+					return GAME_TICK;
 				for(int i = 0; i < selected_item_y; i++) {
 					if(i + 1 < item_types_owned)
 						selected_item++;
@@ -232,10 +232,10 @@ void run_inventory(WINDOW *game_window, WINDOW *bottom_window, WINDOW *side_wind
 				}
 				assert(player->items[selected_item] != 0);
 				use_player_item(selected_item, game_window, bottom_window, side_window, world, player);
-				return;
+				return GAME_TICK;
 				break;
 			case INPUT_ESCAPE: case INPUT_INVENTORY:
-				return;
+				return GAME_TICK;
 				break;
 			default:
 				continue;

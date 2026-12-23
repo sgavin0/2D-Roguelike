@@ -12,7 +12,7 @@
 		- An idea is to make certain rooms disallow using wings. Either it would be as simple as certain room types wouldn't let you consume wings (though you would still keep the fly effect if wings were consumed before entering hte room), or it would be that you also can't fly between rooms, meanin g there would be no possible way to ever have the fly effect in rooms types that disallow fly
 	- Add death
 	- Add saving
-	- Add more variation to room design, i've just been reusing the same thing over and over
+	- Add more variation to room design, i've just been reusing the same design over and over
 	- Complete the main menu
 		- Probably can be very simple: could have some simple ascii art, and a few options (start, settings, help, credits)
 	- Add settings menu?

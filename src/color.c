@@ -1,5 +1,4 @@
 #include <ncurses.h>
-#define _XOPEN_SOURCE_EXTENDED
 #include <stddef.h>
 #include "color.h"
 #define MAX_COLOR_PAIRS 1000

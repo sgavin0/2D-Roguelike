@@ -222,7 +222,7 @@ void environment_tick(struct player_t *player) {
 	
 }
 
-void player_tick(struct world_t *world, struct player_t *player, InputType input) {
+bool player_tick(struct world_t *world, struct player_t *player, InputType input) {
 	struct room_t *room = player->current_room;
 
 	int movement_x = 0;
@@ -241,7 +241,7 @@ void player_tick(struct world_t *world, struct player_t *player, InputType input
 	}
 	if(pos_in_room(player->y + movement_y, player->x + movement_x)) {
 		if(room->floor[player->y + movement_y][player->x + movement_x] != PATH && player->effect_durations[FLY] == 0) {
-			return;
+			return false;
 		}
 		if(FALLING_FLOOR[room->room_type])
 			room->floor[player->y][player->x] = FLOOR_NONE;
@@ -270,11 +270,11 @@ void player_tick(struct world_t *world, struct player_t *player, InputType input
 			player->current_room = new_room;
 			player->effect_durations[NATURAL_REGEN] = 0;
 		} else {
-			return;
+			return false;
 		}
-		message_push("You entered a new room");
+		message_push(ROOM_ENTER_MESSAGES[player->current_room->room_type]);
 	} else {
-		return;
+		return false;
 	}
 	environment_tick(player);
 	for(int i = 0; i < EFFECT_TYPE_COUNT; i++) {
@@ -288,5 +288,6 @@ void player_tick(struct world_t *world, struct player_t *player, InputType input
 	}
 
 	player->moves++;
+	return true;
 }
 

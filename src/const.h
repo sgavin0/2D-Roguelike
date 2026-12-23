@@ -152,6 +152,7 @@ extern const int ENTITY_FG_COLORS[ENTITY_TYPE_COUNT];
 extern const char* ENTITY_COLLISION_MESSAGES[ENTITY_TYPE_COUNT];
 
 extern const char* ROOM_TYPE_NAMES[ROOM_TYPE_COUNT];
+extern const char* ROOM_ENTER_MESSAGES[ROOM_TYPE_COUNT];
 extern const bool FALLING_FLOOR[ROOM_TYPE_COUNT];
 extern const int ROOM_TYPE_FG_COLORS[ROOM_TYPE_COUNT];
 
@@ -173,5 +174,6 @@ typedef enum {
 	MENU,
 	GAME_TICK,
 	GAME_MENU,
+	GAME_INVENTORY,
 	GAME_END,
 } GuiState;
